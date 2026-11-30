@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,7 +46,7 @@
 <body>
 <main>
   <div class="langbar noprint">
-    <button type="button" data-lang="zh" class="on">中文</button><button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="zh">中文</button><button type="button" data-lang="en" class="on">English</button>
   </div>
 
   <header>
@@ -106,9 +106,10 @@
     try { localStorage.setItem("preview-lang", lang); } catch (e) {}
   }
 
+  // 默认英文：只有 ?lang=zh 或在本站手动点过「中文」才显示中文
   var want = new URLSearchParams(location.search).get("lang");
   if (!want) { try { want = localStorage.getItem("preview-lang"); } catch (e) {} }
-  apply(want === "en" ? "en" : "zh");
+  apply(want === "zh" ? "zh" : "en");
 
   buttons.forEach(function (b) {
     b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
