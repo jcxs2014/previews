@@ -244,6 +244,18 @@
   .b-e .name .giv, .b-e .name .fam{white-space:nowrap;}
   .b-e .affil .l{display:block;white-space:nowrap;}
   .b-e .name.fit{text-align:inherit;}
+  /* 空白卡（末页 4 张）：两条手写基准线，标签只作对位提示，字高 6.6 pt 不抢视线 */
+  .b-e .fillin{width:81mm;margin:0;}
+  .b-e .fillin .wl{position:relative;border-bottom:.25mm solid #c3c8cf;}
+  .b-e .fillin .wl.nm{height:13mm;}
+  .b-e .fillin .wl.af{height:9mm;margin-top:3mm;}
+  .b-e .fillin .lb{position:absolute;left:0;bottom:1.3mm;font-size:6.6pt;
+    letter-spacing:.09em;text-transform:uppercase;color:#b3b9c2;}
+  .b-e.blank .fillin{margin-left:auto;margin-right:auto;}
+  .b-b.blank .fillin,.b-d.blank .fillin{margin-left:0;margin-right:0;}
+  /* F 是深底：线改成半透明白，现场只能用白漆笔 / 银笔 */
+  .b-f .fillin .wl{border-bottom-color:rgba(255,255,255,.5);}
+  .b-f .fillin .lb{color:rgba(255,255,255,.5);}
   @media print { .doc { display:none !important; } }
 </style>
 
@@ -251,9 +263,10 @@
 <body>
 <div class="doc">
   <h1>DAMPE Workshop 2026 · 全量名牌（方案 E · 卫星通栏）</h1>
-  <div class="meta" style="margin-bottom:3mm"><a href="badge-set-e.pdf" style="color:#0073BE;font-weight:600">下载 PDF（13 页 · A4，可直接送印）</a>　·　本页可按 <b>Cmd/Ctrl + P</b> 自行打印，说明文字会自动隐藏</div>
+  <div class="meta" style="margin-bottom:3mm"><a href="badge-set-e.pdf" style="color:#0073BE;font-weight:600">下载 PDF（14 页 · A4，可直接送印）</a>　·　本页可按 <b>Cmd/Ctrl + P</b> 自行打印，说明文字会自动隐藏</div>
   <div class="meta">
-    <b>52 人</b>（报名表 53 行，剔除已取消的 #25）｜按单位分组，组内按姓氏字母序｜A4 一页 4 张，共 <b>13 页</b><br>
+    <b>52 人</b>（报名表 53 行，剔除已取消的 #25）｜按单位分组，组内按姓氏字母序｜A4 一页 4 张，共 <b>14 页</b><br>
+    最后一页是 <b>4 张空白卡</b>：只印 logo / 会名 / 日期，姓名与单位留两条手写线（字高 13 / 9 mm，签字笔或马克笔都够写），给临时到场的人现场补<br>
     单位写法：<b>主机构 + 分部</b>；原单位名带逗号的按逗号断成两行，不带逗号的一律压成一行（超宽自动缩字号）<br>
     姓名拼音保持报名表原样，仅把全小写改为首字母大写；<b>姓取末词</b>（De / de / di 等前缀并入姓）；名与姓各自整段不拆，只在两者之间断行；个别姓名按确认结果覆盖（Khai Cheng Tay 整体为姓）
   </div>
@@ -1105,6 +1118,84 @@
   <div class="main">
     <div class="name fit" data-w="81" data-min="17"><span class="giv">Yongjie</span> <span class="fam">Zhang</span></div>
     <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+</div>
+<div class="sheet">
+<div class="badge b-e blank">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="fillin">
+      <div class="wl nm"><span class="lb">Name</span></div>
+      <div class="wl af"><span class="lb">Institute</span></div>
+    </div>
+    
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+<div class="badge b-e blank">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="fillin">
+      <div class="wl nm"><span class="lb">Name</span></div>
+      <div class="wl af"><span class="lb">Institute</span></div>
+    </div>
+    
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+<div class="badge b-e blank">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="fillin">
+      <div class="wl nm"><span class="lb">Name</span></div>
+      <div class="wl af"><span class="lb">Institute</span></div>
+    </div>
+    
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+<div class="badge b-e blank">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="fillin">
+      <div class="wl nm"><span class="lb">Name</span></div>
+      <div class="wl af"><span class="lb">Institute</span></div>
+    </div>
+    
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
