@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Previews · jcxs2014</title>
+<style>
+  :root{
+    --ink:#16181d; --ink2:#5b6472; --ink3:#8b93a1;
+    --line:#dfe3e9; --bg:#f2f4f7; --card:#fff; --accent:#0073BE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB",sans-serif;}
+  main{max-width:860px;margin:0 auto;padding:18mm 7mm 20mm;}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:7mm;margin-bottom:8mm;}
+  header h1{font-size:24pt;margin:0 0 2mm;letter-spacing:-.4pt;}
+  header p{margin:0;font-size:10pt;color:var(--ink2);line-height:1.7;}
+  header code{font-size:9pt;background:#e8ebf0;padding:.6mm 1.4mm;border-radius:1mm;}
+
+  .grid{display:grid;gap:5mm;}
+  a.card{display:block;text-decoration:none;color:inherit;background:var(--card);
+    border:1px solid var(--line);border-radius:2mm;padding:6mm 6.5mm;
+    transition:border-color .12s, box-shadow .12s, transform .12s;}
+  a.card:hover{border-color:var(--accent);box-shadow:0 1mm 4mm rgba(0,0,0,.07);transform:translateY(-.4mm);}
+  .card .top{display:flex;align-items:baseline;gap:3mm;flex-wrap:wrap;margin-bottom:2.5mm;}
+  .card .t{font-size:14pt;font-weight:700;letter-spacing:-.1pt;}
+  .card .d{font-size:9pt;color:var(--ink3);font-variant-numeric:tabular-nums;}
+  .card .desc{font-size:10pt;color:var(--ink2);line-height:1.65;margin:0;}
+  .card .go{margin-top:3.5mm;font-size:9.2pt;color:var(--accent);font-weight:600;}
+
+  .tag{display:inline-block;font-size:8pt;padding:.5mm 1.8mm;border-radius:1mm;
+    background:#e9f2fa;color:#0b5c96;font-weight:600;}
+  footer{margin-top:12mm;padding-top:5mm;border-top:1px solid var(--line);
+    font-size:8.8pt;color:var(--ink3);line-height:1.7;}
+  footer a{color:var(--ink2);}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Previews</h1>
+    <p>临时预览的集中存放处：每份预览一个目录，入口统一为 <code>&lt;slug&gt;/index.html</code>。<br>
+       推送即部署，用于在手机上或发给同事当场打开看效果。</p>
+  </header>
+
+  <div class="grid">
+
+    <a class="card" href="badges/">
+      <div class="top">
+        <span class="t">DAMPE Workshop 2026 · 会议名牌</span>
+        <span class="tag">Indico2026</span>
+        <span class="d">2026-11-30</span>
+      </div>
+      <p class="desc">六套版式：A 机构带 / B 会名顶置 / C 双线框 / D 极简大字为基底，E 卫星通栏、F 星空满版为卫星图试排。
+        单张 95×138 mm，A4 一页四张（2×2），屏幕按 1:1 实尺显示，可直接打印裁切。</p>
+      <div class="go">打开预览 →</div>
+    </a>
+
+  </div>
+
+  <footer>
+    源码：<a href="https://github.com/jcxs2014/previews">github.com/jcxs2014/previews</a>　·
+    本页只做索引，不含构建步骤；改动提交后由 Cloudflare 自动发布。
+  </footer>
+</main>
+</body>
+</html>

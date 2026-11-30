@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DAMPE Workshop 2026 · 会议名牌方案（六套 · A4 四张一页）</title>
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --ink2:#5b6472;
+    --line:#d8dbe0;
+    --infn:#0073BE;
+    --unipg:#254394;
+    --accent:#E42528;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#eef0f4;color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB",sans-serif;}
+
+  /* ── 屏幕上的说明区，打印时全部隐藏 ── */
+  /* 说明区：横向留 8 mm，与 A4 纸边对齐；窄屏下整页按比例缩放，避免
+     文字贴屏边、A4 版面被裁掉一截 */
+  .doc{max-width:226mm;margin:0 auto;padding:10mm 8mm 16mm;}
+  .doc h1{font-size:22pt;margin:0 0 3mm;letter-spacing:-.3pt;line-height:1.25;}
+  .doc .meta{font-size:9.5pt;color:var(--ink2);line-height:1.6;margin-bottom:6mm;}
+  .doc h2{font-size:15pt;margin:10mm 0 3mm;padding-top:4mm;border-top:1px solid #cdd2da;}
+  .doc p,.doc li{font-size:10pt;line-height:1.65;color:#333;}
+  .doc ul{margin:2mm 0 0 5mm;padding:0;}
+  .doc li{margin-bottom:1mm;}
+  table.cmp{width:100%;border-collapse:collapse;font-size:8.8pt;margin-top:3mm;
+    table-layout:fixed;}              /* 固定列宽：窄屏也不撑破容器 */
+  table.cmp td,table.cmp th{overflow-wrap:anywhere;}
+  table.cmp td:first-child{overflow-wrap:normal;word-break:keep-all;}
+  table.cmp th,table.cmp td{border:1px solid #cdd2da;padding:1.8mm 2mm;text-align:left;vertical-align:top;}
+  table.cmp th{background:#e4e8ef;font-weight:600;}
+  table.cmp td.c{text-align:center;}
+  .tag{display:inline-block;padding:.4mm 1.6mm;border-radius:1mm;font-size:7.6pt;color:#fff;}
+  .tag.infn{background:var(--infn);}
+  .tag.unipg{background:var(--unipg);}
+  .tag.acc{background:var(--accent);}
+  .hint{background:#fff;border-left:3px solid var(--infn);padding:3mm 4mm;font-size:9.4pt;
+    line-height:1.7;color:#333;margin:4mm 0;}
+  .sechead{max-width:226mm;margin:0 auto 4mm;padding:0 8mm;}
+  .sechead .t{font-size:18pt;font-weight:700;letter-spacing:-.2pt;}
+  .sechead .s{font-size:11pt;color:var(--ink2);margin-top:1.6mm;line-height:1.45;}
+  .sechead .kv{font-size:9.8pt;color:#444;margin-top:2.4mm;line-height:1.5;}
+  .sechead .kv b{font-weight:600;}
+
+  /* ── A4 版面：2×2，95×138mm，边距 8 / 8.5mm ── */
+  .sheet{
+    width:210mm;height:297mm;padding:8.5mm 8mm;margin:0 auto 6mm;background:var(--paper);
+    display:grid;grid-template-columns:95mm 95mm;grid-template-rows:138mm 138mm;gap:4mm;
+    box-shadow:0 1mm 4mm rgba(0,0,0,.12);
+  }
+  .badge{
+    width:95mm;height:138mm;position:relative;overflow:hidden;background:#fff;
+    border:.15mm solid var(--line);            /* 裁切参考线 */
+    display:flex;flex-direction:column;
+  }
+  .badge .name{font-weight:700;line-height:1.06;letter-spacing:-.22pt;}
+  .badge .affil{color:var(--ink2);line-height:1.32;}
+
+  /* ═══ 方案 A：机构带 ═══ */
+  .b-a .logos{display:flex;align-items:center;justify-content:center;gap:7mm;
+    height:22mm;padding:0 6mm;border-bottom:.2mm solid #e9ecf0;flex:0 0 auto;}
+  .b-a .logos img{height:14mm;width:auto;object-fit:contain;}
+  .b-a .logos img.infn{height:16mm;}
+  .b-a .logos img.dampe{height:13mm;}
+  .b-a .main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;padding:0 7mm;}
+  .b-a .name{font-size:32pt;}
+  .b-a .affil{font-size:10pt;margin-top:4.5mm;max-width:81mm;}
+  .b-a .foot{flex:0 0 auto;border-top:.9mm solid var(--infn);background:#f4f8fc;
+    padding:4.6mm 7mm 5mm;text-align:center;}
+  .b-a .ev{font-size:9.8pt;font-weight:600;letter-spacing:.1pt;}
+  .b-a .dt{font-size:8.6pt;color:var(--ink2);margin-top:1.2mm;}
+
+  /* ═══ 方案 B：会名顶置（机构沉底） ═══ */
+  .b-b .head{flex:0 0 auto;padding:9mm 8mm 4.5mm;border-bottom:.3mm solid var(--ink);}
+  .b-b .ev{font-size:11.6pt;font-weight:700;letter-spacing:.1pt;}
+  .b-b .ev small{display:block;font-weight:400;font-size:8.6pt;color:var(--ink2);
+    margin-top:1.4mm;letter-spacing:0;}
+  .b-b .main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
+    padding:0 8mm;}
+  .b-b .name{font-size:30pt;letter-spacing:-.3pt;}
+  .b-b .affil{font-size:9.8pt;margin-top:5mm;max-width:77mm;}
+  .b-b .foot{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:center;
+    gap:7mm;padding:5mm 6mm 8.5mm;}
+  .b-b .foot img{height:13mm;width:auto;object-fit:contain;}
+  .b-b .foot img.infn{height:15mm;}
+  .b-b .foot img.dampe{height:12mm;}
+
+  /* ═══ 方案 C：双线框 ═══ */
+  .b-c .frame{position:absolute;left:4.2mm;top:4.2mm;right:4.2mm;bottom:4.2mm;
+    border:.45mm solid var(--ink);}
+  .b-c .frame::after{content:"";position:absolute;left:1.4mm;top:1.4mm;right:1.4mm;bottom:1.4mm;
+    border:.12mm solid #4a4f57;}
+  .b-c .inner{flex:1 1 auto;display:flex;flex-direction:column;
+    padding:9.5mm 10mm 8mm;position:relative;}
+  .b-c .logos{display:flex;align-items:center;justify-content:center;gap:6mm;}
+  .b-c .logos img{height:13.5mm;width:auto;object-fit:contain;}
+  .b-c .logos img.infn{height:16mm;}
+  .b-c .logos img.dampe{height:12.5mm;}
+  .b-c .main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;}
+  .b-c .name{font-size:29pt;}
+  .b-c .affil{font-size:9.6pt;margin-top:4mm;max-width:74mm;}
+  .b-c .foot{flex:0 0 auto;text-align:center;}
+  .b-c .rule{width:22mm;height:.35mm;background:var(--ink);margin:0 auto 3mm;}
+  .b-c .ev{font-size:9.6pt;font-weight:600;letter-spacing:.4pt;}
+  .b-c .dt{font-size:8.2pt;color:var(--ink2);margin-top:1.1mm;}
+
+  /* ═══ 方案 D：极简大字 ═══ */
+  .b-d{padding:11mm 7mm 9mm;align-items:center;text-align:center;}
+  .b-d .logos{display:flex;align-items:center;justify-content:center;gap:5.5mm;}
+  .b-d .logos img{height:11mm;width:auto;object-fit:contain;}
+  .b-d .logos img.infn{height:13mm;}
+  .b-d .logos img.dampe{height:10.5mm;}
+  .b-d .spacer{flex:1 1 auto;}
+  .b-d .spacer.s2{flex:1.15 1 auto;}
+  .b-d .name{font-size:36pt;letter-spacing:-.4pt;}
+  .b-d .name.long{font-size:32pt;}
+  .b-d .affil{font-size:10.4pt;margin-top:5mm;max-width:78mm;}
+  .b-d .foot{flex:0 0 auto;}
+  .b-d .ev{font-size:9pt;color:var(--ink2);}
+  .b-d .dt{font-size:8pt;color:#9aa1ab;margin-top:1.2mm;}
+
+  /* ═══ 方案 E：卫星通栏（上半幅照片） ═══ */
+  .b-e .photo{flex:0 0 auto;height:54mm;position:relative;
+    background:#04060c url(assets/dampe-satellite-cas.jpg) no-repeat 50% 100%/cover;}
+  .b-e .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9mm;
+    background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 30%,
+      rgba(255,255,255,.9) 65%,#fff 100%);}
+  .b-e .main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;padding:0 7mm;}
+  .b-e .name{font-size:31pt;}
+  .b-e .affil{font-size:10pt;margin-top:4.5mm;max-width:81mm;}
+  .b-e .foot{flex:0 0 auto;text-align:center;padding:0 6mm 8mm;}
+  .b-e .ev{font-size:9.4pt;font-weight:600;}
+  .b-e .dt{font-size:8.4pt;color:var(--ink2);margin-top:1mm;}
+  .b-e .logos{display:flex;align-items:center;justify-content:center;gap:6mm;margin-top:5mm;}
+  .b-e .logos img{height:11mm;width:auto;object-fit:contain;}
+  .b-e .logos img.infn{height:13mm;}
+  .b-e .logos img.dampe{height:10.5mm;}
+
+  /* ═══ 方案 F：星空满版（深底白字 + 白底信息板） ═══ */
+  .b-f{background:#05080f;color:#fff;}
+  .b-f .photo{position:absolute;left:0;right:0;top:0;height:62mm;
+    background:#05080f url(assets/dampe-satellite-cas.jpg) no-repeat 50% 100%/cover;}
+  .b-f .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13mm;
+    background:linear-gradient(to bottom,rgba(5,8,15,0) 0%,rgba(5,8,15,.62) 48%,#05080f 100%);}
+  .b-f .shade{position:absolute;left:0;right:0;top:0;height:62mm;
+    background:linear-gradient(to bottom,rgba(5,8,15,.30) 0%,rgba(5,8,15,.08) 40%,rgba(5,8,15,0) 100%);}
+  .b-f .inner{position:relative;z-index:1;flex:1 1 auto;display:flex;flex-direction:column;}
+  .b-f .main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;
+    align-items:center;text-align:center;padding:0 7mm 7mm;}
+  .b-f .name{font-size:30pt;color:#fff;text-shadow:0 .5mm 2mm rgba(0,0,0,.5);}
+  .b-f .affil{font-size:9.8pt;color:#c6d0dd;margin-top:4.5mm;max-width:80mm;
+    text-shadow:0 .4mm 1.5mm rgba(0,0,0,.45);}
+  .b-f .plate{flex:0 0 auto;background:#fff;color:var(--ink);text-align:center;
+    padding:4.6mm 6mm 5.4mm;}
+  .b-f .plate .logos{display:flex;align-items:center;justify-content:center;gap:5.5mm;}
+  .b-f .plate .logos img{height:10.5mm;width:auto;object-fit:contain;}
+  .b-f .plate .logos img.infn{height:12.5mm;}
+  .b-f .plate .logos img.dampe{height:10mm;}
+  .b-f .plate .ev{font-size:8.4pt;font-weight:600;margin-top:4mm;}
+  .b-f .plate .dt{font-size:7.8pt;color:var(--ink2);margin-top:.8mm;}
+
+  /* ── 窄屏：A4 版面等比缩小（仅屏幕，打印仍 1:1） ── */
+  @media screen and (max-width:879px){ .sheet,.sechead{zoom:.88;} }
+  @media screen and (max-width:799px){ .sheet,.sechead{zoom:.80;} }
+  @media screen and (max-width:719px){ .sheet,.sechead{zoom:.72;} }
+  @media screen and (max-width:639px){ .sheet,.sechead{zoom:.64;} }
+  @media screen and (max-width:559px){ .sheet,.sechead{zoom:.56;} }
+  @media screen and (max-width:479px){ .sheet,.sechead{zoom:.48;} }
+
+  /* ── 打印 ── */
+  @page{size:A4;margin:0;}
+  @media print{
+    html,body{background:#fff;}
+    .doc,.sechead,.noprint{display:none !important;}
+    .sheet{margin:0;box-shadow:none;page-break-after:always;break-after:page;}
+    .sheet:last-child{page-break-after:auto;break-after:auto;}
+    .badge{border-color:#dadde2;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>DAMPE Workshop 2026 · 会议名牌方案</h1>
+  <div class="meta">
+    <b>六套</b>：A–D 为基础版式，E / F 为卫星图试排｜规格：<b>95 × 138 mm</b>，A4 一页 <b>4 张</b>（2×2）｜页边距 8 / 8.5 mm，张间距 4 mm｜每张带浅灰裁切参考线<br>
+    机构标识：<b>INFN — Sezione di Perugia</b> 与 <b>Università degli Studi di Perugia</b> 校徽，均取自 <b>Indico 事件页材料包</b>（资源 <code>241809</code> / <code>241807</code>，透明 PNG，与首页那排 logo 同一份）；DAMPE 用合作组圆形标识（dampe.ustc.edu.cn，透明 PNG）<br>
+    Logo 尺寸按各自视觉重量分配：INFN 带三行小字、按比例最吃亏，给最大高度；校徽是圆章、缩小仍可辨；DAMPE 深底白字、对比强，可比校徽再小一档<br>
+    卫星图（方案 E / F）：<b>eoPortal 的 DAMPE 条目 Figure 1</b>，图注原话 “Artist’s rendition of the DAMPE spacecraft in orbit (image credit: CAS)”，1747 × 1167 px / 334 KB，存 <code>badges/assets/dampe-satellite-cas.jpg</code>。95 mm 宽印满折合 <b>467 dpi</b>，够 300 dpi 印刷。原贴来的 1080 × 608 截图存为 <code>dampe-satellite-clip.jpg</code> 留作参照，不再用于版面<br>
+    样例姓名/单位为<b>排版样本</b>，不是实际名单
+  </div>
+
+  <div class="hint">
+    <b>怎么打印</b>：Chrome → 打印 → 纸张 A4、缩放 <b>100%</b>（不要「适合页面」）、边距 <b>无</b>、勾「背景图形」。
+    下方每套方案各占一页，打印时说明文字自动隐藏。<br>
+    <b>建议耗材</b>：200–250 g 白卡（或 160 g 铜版纸覆哑膜），配 100×140 mm 胸卡套 + 挂绳；沿浅灰线裁切，成品 95×138 mm 正好略小于套内尺寸、不会拱边。
+  </div>
+
+  <h2>六套方案怎么选</h2>
+  <table class="cmp">
+    <tr>
+      <th style="width:12%">方案</th>
+      <th style="width:26%">版式要点</th>
+      <th style="width:17%">承载信息</th>
+      <th style="width:22%">适合场景 / 优点</th>
+      <th style="width:12%">彩色墨量</th>
+      <th style="width:11%">主要不足</th>
+    </tr>
+    <tr>
+      <td><b>A</b> 机构带</td>
+      <td>三 logo 一排压在 22 mm 带上（INFN 16 / 校徽 14 / DAMPE 13 mm），姓名居中，底部浅蓝信息条 + INFN 蓝压线</td>
+      <td>姓名 / 单位 / 会名 / 日期地点</td>
+      <td>最像正式学术会；三个机构一眼并列，黑白打印也不塌</td>
+      <td class="c">低<br><span class="tag infn">仅底条</span></td>
+      <td>版式方向单一，姓名不是最大字</td>
+    </tr>
+    <tr>
+      <td><b>B</b> 会名顶置</td>
+      <td>会名 + 日期顶格压在黑细线上，姓名左对齐，三 logo 沉到底部（INFN 15 mm），零色块</td>
+      <td>姓名 / 单位 / 会名 / 日期地点</td>
+      <td>会名先入眼，机构落在胸前最低处；全白底，裁切最省心</td>
+      <td class="c">极低<br><span class="tag unipg">无块面</span></td>
+      <td>左对齐遇超长单位要缩行</td>
+    </tr>
+    <tr>
+      <td><b>C</b> 双线框</td>
+      <td>4 mm 内嵌双线框，框内全部居中：logo 排 → 姓名 → 单位 → 短横线 + 会名</td>
+      <td>姓名 / 单位 / 会名 / 日期</td>
+      <td>最正式，接近证书气质；框在内侧，裁偏 1–2 mm 也看不出</td>
+      <td class="c">极低<br><span class="tag unipg">细线</span></td>
+      <td>仪式感强，换句话说偏保守</td>
+    </tr>
+    <tr>
+      <td><b>D</b> 极简大字</td>
+      <td>无任何线框色块：三 logo 小排（INFN 13 mm）在顶，36 pt 姓名居中（长名降 32 pt），底部一行灰字会名</td>
+      <td>姓名 / 单位 / 会名 / 日期</td>
+      <td>远距离认人最清楚；纯留白，黑白打印最干净</td>
+      <td class="c">最低<br><span class="tag infn">仅 logo</span></td>
+      <td>信息最少；两名以上会断行</td>
+    </tr>
+    <tr>
+      <td><b>E</b> 卫星通栏<br><i>试</i></td>
+      <td>上半幅 54 mm 放 DAMPE 在轨图（整颗卫星不裁），下缘渐白接姓名；三 logo 落到底部</td>
+      <td>姓名 / 单位 / 会名 / 日期地点</td>
+      <td>有主题又不牺牲白底可读性；胸卡上远看仍是白卡</td>
+      <td class="c">中<br><span class="tag acc">半幅照片</span></td>
+      <td>依赖一张能印刷的原图</td>
+    </tr>
+    <tr>
+      <td><b>F</b> 星空满版<br><i>试</i></td>
+      <td>整卡深底，卫星压在姓名上方，地球弧线作过渡，三 logo 与会名落在底部白板</td>
+      <td>姓名 / 单位 / 会名 / 日期地点</td>
+      <td>最抢眼，挂胸前一眼认出是这颗卫星</td>
+      <td class="c">高<br><span class="tag acc">满版深色</span></td>
+      <td>费墨；普通喷墨打深色会有条纹</td>
+    </tr>
+  </table>
+
+  <h2>横切选项（可加在任一方案上）</h2>
+  <ul>
+    <li><b>角色色标</b>：Organizer 红 <span class="tag acc">#E42528</span>、Speaker 蓝 <span class="tag infn">#0073BE</span>、Participant 灰 <span class="tag unipg">#6B7280</span>。任一方案都能在单位下方加 3 mm 细色条，不改变版式骨架。</li>
+    <li><b>二维码 / 报名号</b>：需要签到核销时，在右下角 15 mm 见方放 QR，编号 <code>#12</code> 用 8 pt 灰字压在角上——位置固定，不挤版心。</li>
+    <li><b>双面</b>：正面姓名，背面印当天日程要点 / 场地平面 / Wi-Fi 与午餐地点。背后信息一次定稿全会通用，成本只多一张纸。</li>
+    <li><b>姓名语言</b>：只用拼音（与 Indico、邀请函、timetable 一致），不印中文名——中文名无可靠来源，猜错一个字代价太大。</li>
+  </ul>
+
+  <h2>需要你定的四件事</h2>
+  <ul>
+    <li>① <b>选哪一套</b>（也可「A 打底 + B 的沉底 logo」「E 的通栏 + A 的底条」这类组合）。</li>
+    <li>② <b>要不要角色色标</b>：要的话得先定「谁算 Organizer / Speaker」——报告人已有名单（42 条 / 37 人），Organizer 只有 INFN 佩鲁贾几位。</li>
+    <li>③ <b>要不要 QR 与编号</b>：QR 指向哪里（事件首页 / 个人报名页 / 什么也不指），定了才做码。</li>
+    <li>④ <b>单面还是双面</b>；双面的话背面放什么。</li>
+  </ul>
+  <p style="margin-top:4mm;color:#666;font-size:9.4pt;">下面六页是实尺预览（1:1）。波形是屏幕上的阴影，打印不会出现。</p>
+</div>
+
+<!-- ══════════ 方案 A ══════════ -->
+<div class="sechead doc">
+  <div class="t">方案 A · 机构带</div>
+  <div class="s">三 logo 压顶（22 mm 带），姓名居中，底部浅蓝信息条 + INFN 蓝压线</div>
+  <div class="kv"><b>墨量</b> 低（仅底部色带）｜<b>姓名</b> 32 pt｜<b>黑白打印</b> 可读｜<b>成品观感</b> 稳重、最像正式学术会</div>
+</div>
+<div class="sheet">
+  <div class="badge b-a">
+    <div class="logos">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+    <div class="main">
+      <div class="name">Mingyu Yan</div>
+      <div class="affil">University of Science and Technology of China</div>
+    </div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    </div>
+  </div>
+  <div class="badge b-a">
+    <div class="logos">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+    <div class="main">
+      <div class="name">Giovanni<br>Ambrosi</div>
+      <div class="affil">INFN — Sezione di Perugia</div>
+    </div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    </div>
+  </div>
+  <div class="badge b-a">
+    <div class="logos">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+    <div class="main">
+      <div class="name">Tiekuang<br>Dong</div>
+      <div class="affil">Purple Mountain Observatory,<br>Chinese Academy of Sciences</div>
+    </div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    </div>
+  </div>
+  <div class="badge b-a">
+    <div class="logos">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+    <div class="main">
+      <div class="name">Elisabetta<br>Casilli</div>
+      <div class="affil">Gran Sasso Science Institute</div>
+    </div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 方案 B ══════════ -->
+<div class="sechead doc">
+  <div class="t">方案 B · 会名顶置</div>
+  <div class="s">会名与日期顶格压在黑细线上，姓名左对齐，三个 logo 沉到底部</div>
+  <div class="kv"><b>墨量</b> 极低（无块面）｜<b>姓名</b> 30 pt｜<b>成品观感</b> 干净、会名优先｜<b>裁切</b> 四边全白，最不容易露边</div>
+</div>
+<div class="sheet">
+  <div class="badge b-b">
+    <div class="head">
+      <div class="ev">DAMPE Workshop 2026<small>15–18 December 2026 · Perugia, Italy</small></div>
+    </div>
+    <div class="main">
+      <div class="name">Mingyu Yan</div>
+      <div class="affil">University of Science and Technology of China</div>
+    </div>
+    <div class="foot">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+  </div>
+  <div class="badge b-b">
+    <div class="head">
+      <div class="ev">DAMPE Workshop 2026<small>15–18 December 2026 · Perugia, Italy</small></div>
+    </div>
+    <div class="main">
+      <div class="name">Giovanni<br>Ambrosi</div>
+      <div class="affil">INFN — Sezione di Perugia</div>
+    </div>
+    <div class="foot">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+  </div>
+  <div class="badge b-b">
+    <div class="head">
+      <div class="ev">DAMPE Workshop 2026<small>15–18 December 2026 · Perugia, Italy</small></div>
+    </div>
+    <div class="main">
+      <div class="name">Tiekuang Dong</div>
+      <div class="affil">Purple Mountain Observatory,<br>Chinese Academy of Sciences</div>
+    </div>
+    <div class="foot">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+  </div>
+  <div class="badge b-b">
+    <div class="head">
+      <div class="ev">DAMPE Workshop 2026<small>15–18 December 2026 · Perugia, Italy</small></div>
+    </div>
+    <div class="main">
+      <div class="name">Elisabetta<br>Casilli</div>
+      <div class="affil">Gran Sasso Science Institute</div>
+    </div>
+    <div class="foot">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 方案 C ══════════ -->
+<div class="sechead doc">
+  <div class="t">方案 C · 双线框</div>
+  <div class="s">内嵌双线框，框内居中：logo 排 → 姓名 → 单位 → 短横线 + 会名</div>
+  <div class="kv"><b>墨量</b> 极低（仅细线）｜<b>姓名</b> 29 pt｜<b>成品观感</b> 正式、证书气质｜<b>裁切</b> 框在内侧 4 mm，裁偏看不出</div>
+</div>
+<div class="sheet">
+  <div class="badge b-c">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="logos">
+        <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+        <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+        <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+      </div>
+      <div class="main">
+        <div class="name">Mingyu Yan</div>
+        <div class="affil">University of Science and Technology of China</div>
+      </div>
+      <div class="foot">
+        <div class="rule"></div>
+        <div class="ev">DAMPE Workshop 2026</div>
+        <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      </div>
+    </div>
+  </div>
+  <div class="badge b-c">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="logos">
+        <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+        <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+        <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+      </div>
+      <div class="main">
+        <div class="name">Giovanni<br>Ambrosi</div>
+        <div class="affil">INFN — Sezione di Perugia</div>
+      </div>
+      <div class="foot">
+        <div class="rule"></div>
+        <div class="ev">DAMPE Workshop 2026</div>
+        <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      </div>
+    </div>
+  </div>
+  <div class="badge b-c">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="logos">
+        <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+        <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+        <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+      </div>
+      <div class="main">
+        <div class="name">Tiekuang<br>Dong</div>
+        <div class="affil">Purple Mountain Observatory,<br>Chinese Academy of Sciences</div>
+      </div>
+      <div class="foot">
+        <div class="rule"></div>
+        <div class="ev">DAMPE Workshop 2026</div>
+        <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      </div>
+    </div>
+  </div>
+  <div class="badge b-c">
+    <div class="frame"></div>
+    <div class="inner">
+      <div class="logos">
+        <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+        <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+        <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+      </div>
+      <div class="main">
+        <div class="name">Elisabetta<br>Casilli</div>
+        <div class="affil">Gran Sasso Science Institute</div>
+      </div>
+      <div class="foot">
+        <div class="rule"></div>
+        <div class="ev">DAMPE Workshop 2026</div>
+        <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 方案 D ══════════ -->
+<div class="sechead doc">
+  <div class="t">方案 D · 极简大字</div>
+  <div class="s">无任何线框色块，只有 logo 排、姓名、单位、一行会名，全靠留白分组</div>
+  <div class="kv"><b>墨量</b> 最低｜<b>姓名</b> 36 pt（长名降 32 pt）｜<b>成品观感</b> 最干净的远距离识别｜<b>代价</b> 信息最少</div>
+</div>
+<div class="sheet">
+  <div class="badge b-d">
+    <div class="logos">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+    <div class="spacer s2"></div>
+    <div class="name">Mingyu Yan</div>
+    <div class="affil">University of Science and Technology of China</div>
+    <div class="spacer"></div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    </div>
+  </div>
+  <div class="badge b-d">
+    <div class="logos">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+    <div class="spacer s2"></div>
+    <div class="name">Giovanni<br>Ambrosi</div>
+    <div class="affil">INFN — Sezione di Perugia</div>
+    <div class="spacer"></div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    </div>
+  </div>
+  <div class="badge b-d">
+    <div class="logos">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+    <div class="spacer s2"></div>
+    <div class="name">Tiekuang<br>Dong</div>
+    <div class="affil">Purple Mountain Observatory,<br>Chinese Academy of Sciences</div>
+    <div class="spacer"></div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    </div>
+  </div>
+  <div class="badge b-d">
+    <div class="logos">
+      <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+      <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+      <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    </div>
+    <div class="spacer s2"></div>
+    <div class="name long">Elisabetta<br>Casilli</div>
+    <div class="affil">Gran Sasso Science Institute</div>
+    <div class="spacer"></div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 方案 E ══════════ -->
+<div class="sechead doc">
+  <div class="t">方案 E · 卫星通栏（试）</div>
+  <div class="s">上半幅放 DAMPE 在轨图，下缘渐白接到姓名；三 logo 落到底部</div>
+  <div class="kv"><b>墨量</b> 中（半幅照片）｜<b>姓名</b> 31 pt｜<b>成品观感</b> 有主题、又不牺牲白底可读性｜<b>前提</b> 要一张能印刷的原图</div>
+</div>
+<div class="sheet">
+  <div class="badge b-e">
+    <div class="photo"></div>
+    <div class="main">
+      <div class="name">Mingyu Yan</div>
+      <div class="affil">University of Science and Technology of China</div>
+    </div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      <div class="logos">
+        <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+        <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+        <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+      </div>
+    </div>
+  </div>
+  <div class="badge b-e">
+    <div class="photo"></div>
+    <div class="main">
+      <div class="name">Giovanni<br>Ambrosi</div>
+      <div class="affil">INFN — Sezione di Perugia</div>
+    </div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      <div class="logos">
+        <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+        <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+        <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+      </div>
+    </div>
+  </div>
+  <div class="badge b-e">
+    <div class="photo"></div>
+    <div class="main">
+      <div class="name">Tiekuang<br>Dong</div>
+      <div class="affil">Purple Mountain Observatory,<br>Chinese Academy of Sciences</div>
+    </div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      <div class="logos">
+        <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+        <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+        <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+      </div>
+    </div>
+  </div>
+  <div class="badge b-e">
+    <div class="photo"></div>
+    <div class="main">
+      <div class="name">Elisabetta<br>Casilli</div>
+      <div class="affil">Gran Sasso Science Institute</div>
+    </div>
+    <div class="foot">
+      <div class="ev">DAMPE Workshop 2026</div>
+      <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      <div class="logos">
+        <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+        <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+        <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 方案 F ══════════ -->
+<div class="sechead doc">
+  <div class="t">方案 F · 星空满版（试）</div>
+  <div class="s">深底白字，卫星压在姓名上方，三 logo 与会名落在底部白板上</div>
+  <div class="kv"><b>墨量</b> 高（大面积深色）｜<b>姓名</b> 30 pt 白字｜<b>成品观感</b> 最抢眼｜<b>代价</b> 满版深色费墨，普通打印机会有条纹</div>
+</div>
+<div class="sheet">
+  <div class="badge b-f">
+    <div class="photo"></div>
+    <div class="shade"></div>
+    <div class="inner">
+      <div class="main">
+        <div class="name">Mingyu Yan</div>
+        <div class="affil">University of Science and Technology of China</div>
+      </div>
+      <div class="plate">
+        <div class="logos">
+          <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+          <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+          <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+        </div>
+        <div class="ev">DAMPE Workshop 2026</div>
+        <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      </div>
+    </div>
+  </div>
+  <div class="badge b-f">
+    <div class="photo"></div>
+    <div class="shade"></div>
+    <div class="inner">
+      <div class="main">
+        <div class="name">Giovanni<br>Ambrosi</div>
+        <div class="affil">INFN — Sezione di Perugia</div>
+      </div>
+      <div class="plate">
+        <div class="logos">
+          <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+          <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+          <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+        </div>
+        <div class="ev">DAMPE Workshop 2026</div>
+        <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      </div>
+    </div>
+  </div>
+  <div class="badge b-f">
+    <div class="photo"></div>
+    <div class="shade"></div>
+    <div class="inner">
+      <div class="main">
+        <div class="name">Tiekuang<br>Dong</div>
+        <div class="affil">Purple Mountain Observatory,<br>Chinese Academy of Sciences</div>
+      </div>
+      <div class="plate">
+        <div class="logos">
+          <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+          <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+          <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+        </div>
+        <div class="ev">DAMPE Workshop 2026</div>
+        <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      </div>
+    </div>
+  </div>
+  <div class="badge b-f">
+    <div class="photo"></div>
+    <div class="shade"></div>
+    <div class="inner">
+      <div class="main">
+        <div class="name">Elisabetta<br>Casilli</div>
+        <div class="affil">Gran Sasso Science Institute</div>
+      </div>
+      <div class="plate">
+        <div class="logos">
+          <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+          <img src="assets/logo-unipg-crest.png" alt="UNIPG">
+          <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+        </div>
+        <div class="ev">DAMPE Workshop 2026</div>
+        <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
