@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers + Static Assets 配置（与 auto-web 同一套做法）
+  // 纯静态站点，无构建步骤，仓库根目录即站点内容
+  "name": "previews",                 // 必须与已存在的 Worker 同名，否则会新建一个、子域名不跟着走
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": ".",                 // 静态资源目录 = 仓库根（_headers、robots.txt 都靠这个位置生效）
+    "not_found_handling": "none"      // 预览站不需要 SPA 回退，找不到就 404
+  }
+  // 不设 main 字段 → 纯静态资源 Worker，无服务端 JS
+}

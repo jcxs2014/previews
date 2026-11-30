@@ -1,0 +1,19 @@
+# 不当作静态资源上传的内容。
+#
+# 为什么必须有这个文件：assets.directory 是仓库根，wrangler 会把整棵树都传上去。
+# 实测（auto-web，同样配置）连 .git/index、.git/config、.git/logs/HEAD 都能被公开下载，
+# 也就是整个 git 历史和仓库配置外泄。这里显式排掉。
+
+# 仓库元数据（最要紧的一条：不禁的话 .git 会整个被公开）
+.git
+.gitignore
+
+# 构建与部署配置
+.assetsignore
+wrangler.jsonc
+wrangler.toml
+
+# 说明文档、系统垃圾
+README.md
+.DS_Store
+node_modules

@@ -2,7 +2,7 @@
 
 临时预览的集中托管仓库。每份预览一个目录，入口统一为 `<slug>/index.html`，根目录 `index.html` 是索引页。
 
-推送到 `main` 即发布（Cloudflare Pages / Workers 静态资源，无构建步骤）。
+推送到 `main` 即发布（Cloudflare Workers + Static Assets，无构建步骤）。
 
 ```
 previews/
@@ -10,6 +10,10 @@ previews/
 ├── badges/             ← DAMPE Workshop 2026 会议名牌（六套版式）
 │   ├── index.html
 │   └── assets/         ← 三枚机构 logo + DAMPE 卫星图
+├── wrangler.jsonc      ← Worker 名与静态资源目录（Git 构建要用）
+├── .assetsignore       ← 屏蔽 .git 等，别让仓库元数据变成公开资源
+├── _headers            ← 不索引 / 缓存策略
+├── robots.txt
 └── README.md
 ```
 
@@ -38,51 +42,49 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 - 单文件不要超过 25 MB（Cloudflare 限制）。
 - **页面自带中英切换**：右上角按钮，链接加 `?lang=en` 直接进英文；选择存在 `localStorage`，同站各页共用。名牌页这类要发给外方看的，直接发带参数的链接。
 
-## 部署（Cloudflare Pages）
+## 部署（Cloudflare Workers + Static Assets，Git 集成）
 
-一次性设置，之后 `git push` 到 `main` 即自动发布。
+线上是 **Worker**（`previews.jcxs2014.workers.dev`，自定义域 `previews.natoms.dpdns.org`），不是 Pages。
+判据：Pages 会给响应加 `x-server: Cloudflare Pages`，本站在线响应里没有这个头；且 `previews.pages.dev`
+已被他人占用（指向 `mahdi.pages.dev`）。
 
-### 1. 在 Cloudflare 建项目
+一次性接好后，`git push` 到 `main` 即自动构建发布。
 
-1. 登录 <https://dash.cloudflare.com> → 左侧 **Workers & Pages** → **Create application**
-2. 选 **Pages** 标签 → **Import an existing Git repository**（部分界面显示 **Connect to Git**）
-3. 选 **GitHub** → 跳转 GitHub 授权页 → 勾 **Only select repositories** → 只选 `jcxs2014/previews` → **Install & Authorize**
-4. 回 Cloudflare，在仓库列表里选 `previews` → **Begin setup**
+### 仓库侧必须有的三样（已在库）
 
-### 2. 构建参数
-
-| 字段 | 填什么 | 说明 |
+| 文件 | 作用 | 缺了会怎样 |
 |---|---|---|
-| Project name | `previews` | 决定测试地址 `previews.pages.dev`，与已有 Worker 重名会冲突 |
-| Production branch | `main` | 只有 `main` 触发正式发布，其它分支只生成预览部署 |
-| Framework preset | `None` | 纯静态，不套框架预设 |
-| Build command | `exit 0` | 无构建步骤。留空在某些账号会 fallback 到 `npm run build` 而失败 |
-| Build output directory | `/` | 站点内容就在仓库根。若保存时提示不能为根目录，改填 `.` |
-| Root directory (advanced) | 留空 | 不是 monorepo |
+| `wrangler.jsonc` | 声明 `name: "previews"` 与 `assets.directory: "."` | 没有它，`wrangler deploy` 会走"自动配置"并开一个 PR 让你合并；即使合并，生成的 name 也不是 `previews`，子域名不跟着走 |
+| `.assetsignore` | 屏蔽 `.git`、`README.md`、`wrangler.jsonc` 等 | 整棵仓库树都会被当静态资源公开，`.git/index`、`.git/config` 都能被下载 |
+| `_headers` / `robots.txt` | 不索引、HTML 不缓存 | 必须在 `assets.directory` 内（即仓库根）才生效 |
 
-环境变量不填。点 **Save and Deploy**。
+### 1. 连 Git（这步不在仓库里，只能在面板做）
 
-### 3. 首次部署核对
+仓库上现在**没有任何 webhook**，所以推送不会触发构建。检查命令：
 
-日志出现 `Success: Your site was deployed!` 后，逐项确认：
+```
+gh api repos/jcxs2014/previews/hooks --jq '.[].config.url'
+```
 
-- `https://previews.pages.dev` 索引页列出 `badges` 卡片；
-- `https://previews.pages.dev/badges/` 六套名牌正常渲染，三枚 logo 与卫星图都加载出来（不是破图）；
-- `curl -sI https://previews.pages.dev/badges/` 响应头含 `x-robots-tag: noindex, nofollow`。
+空输出 = 没连上。连法：
 
-404 的唯一常见原因：Build output directory 填成了 `public` / `dist`，而仓库里没有这两个目录。
+1. dash.cloudflare.com → **Workers & Pages** → 点 Worker `previews`
+2. **Settings** → **Build**（旧界面叫 **Builds**）
+3. 点 **Connect** / **Connect a repository** → 选 **GitHub** → 授权页勾
+   **Only select repositories**，只选 `jcxs2014/previews`
+4. 分支填 `main`，**Build command 留空**，**Deploy command** 用默认 `npx wrangler deploy`
+5. 保存。若界面上有 **Retry deployment / Start build**，点一次立刻验证
 
-### 4. 绑子域名
+连好后再跑一次上面那条命令，应输出 Cloudflare 的 webhook 地址。
 
-**必须在 Pages 里「添加自定义域」，不能只在 DNS 手加 CNAME** —— 少了关联那一步会一直 522。
+### 2. 首次构建核对
 
-1. 项目 → **Custom domains** → **Set up a domain**
-2. 填 `previews.jcxs2014.com` → **Continue**
-3. 若该域名已在同一 Cloudflare 账号托管：自动写一条 proxied CNAME，证书几分钟内自动签发，无需手工操作
-4. 若域名不在 Cloudflare：按页面提示到 DNS 服务商加 `CNAME previews → previews.pages.dev`
-5. 域名状态从 `Initializing` 变 `Active` 即生效
+- 构建日志里能看到 `Uploaded N files`，且 **N 里不含 `.git`**（含了说明 `.assetsignore` 没生效）
+- `curl -s https://previews.natoms.dpdns.org/badges/ | grep -c data-i18n` → 应大于 50
+- `curl -sI https://previews.natoms.dpdns.org/badges/ | grep -i x-robots-tag` → 应有 `noindex`
+- `curl -s -o /dev/null -w '%{http_code}' https://previews.natoms.dpdns.org/.git/config` → 必须是 **404**
 
-### 5. 发一份新预览
+### 3. 发一份新预览
 
 ```
 cp -R <源目录>/<预览>/* <slug>/
@@ -90,12 +92,14 @@ cp -R <源目录>/<预览>/* <slug>/
 git add -A && git commit -m "preview(<slug>): 说明" && git push
 ```
 
-推送后约 1 分钟自动部署，刷新 `<域名>/<slug>/` 即可（HTML 已设 `no-cache`，不会被 CDN 缓存挡住）。
+约 1 分钟自动发布，刷新 `<域名>/<slug>/` 即可（HTML 是 `max-age=0, must-revalidate`，不会被 CDN 挡住）。
 
-### 6. 已知的坑
+### 4. 已知的坑
 
-- `_headers` 的路径按**站点根**写：素材在 `badges/assets/`，规则要写 `/*/assets/*`，写 `/assets/*` 不命中。
-- `_headers` 与 `robots.txt` 必须落在 Build output directory 内（本仓库是根目录），否则不生效。
+- **`assets.directory` 是仓库根，wrangler 不自动排除 `.git`。** 这不是理论风险：同配置的 auto-web
+  （`auto-web.jcxs2014.workers.dev`）实测 `.git/index`（67 KB）、`.git/config`、`.git/logs/HEAD`
+  全部返回 200。新增任何 Worker 项目都要带 `.assetsignore`。
+- `_headers` 路径按**站点根**写：`/badges/assets/*`，写成 `/assets/*` 不命中；中间通配 `/*/assets/*` 有被判非法规则的风险，宁可每个预览写一行。
+- `_headers` 里同一响应命中多条 `Cache-Control` 规则时值会被**逗号拼接**，产生冲突指令且不报错。要覆盖就先用 `! Cache-Control` 摘掉。
 - 素材长缓存 7 天：**换图要换文件名**，同名覆盖看不到变化。
-- 单文件上限 25 MB。
-- 公开仓库直接连 Pages 即可；私有仓库需要额外安装 GitHub App 并授权，本项目不需要。
+- 单文件上限 25 MB（Free 计划单次部署上限 20,000 个文件）。
