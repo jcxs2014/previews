@@ -151,13 +151,16 @@
   .b-e .logos img.dampe{height:10.5mm;}
 
   /* ═══ 方案 F：星空满版（深底白字 + 白底信息板） ═══ */
-  .b-f{background:#05080f;color:#fff;}
-  .b-f .photo{position:absolute;left:0;right:0;top:0;height:62mm;
-    background:#05080f url(assets/dampe-satellite-cas.jpg) no-repeat 50% 100%/cover;}
-  .b-f .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13mm;
-    background:linear-gradient(to bottom,rgba(5,8,15,0) 0%,rgba(5,8,15,.62) 48%,#05080f 100%);}
-  .b-f .shade{position:absolute;left:0;right:0;top:0;height:62mm;
-    background:linear-gradient(to bottom,rgba(5,8,15,.30) 0%,rgba(5,8,15,.08) 40%,rgba(5,8,15,0) 100%);}
+  /* 照片带与两段压暗全部画在卡片自身的背景上（一条 background 三层）。
+     不要把照片放进独立的 <div>：那样 62 mm 处会有一个元素边界，屏幕缩放
+     （zoom / 分数像素）取整时这个边界会露出 1 px 白底，看起来像「白色分割线」。
+     照片宽度占满（1747×1167，比 95:62 更方），底部 62 mm 起已被渐变盖成纯深色。 */
+  .b-f{color:#fff;
+    background:
+      linear-gradient(to bottom,rgba(5,8,15,.30) 0,rgba(5,8,15,.08) 25mm,rgba(5,8,15,0) 62mm),
+      linear-gradient(to bottom,rgba(5,8,15,0) 49mm,rgba(5,8,15,.62) 55.2mm,#05080f 62mm,#05080f 100%),
+      #05080f url(assets/dampe-satellite-cas.jpg) no-repeat 50% 0/100% auto;}
+  .b-f .photo, .b-f .shade{display:none;}
   .b-f .inner{position:relative;z-index:1;flex:1 1 auto;display:flex;flex-direction:column;}
   .b-f .main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;
     align-items:center;text-align:center;padding:0 7mm 7mm;}
