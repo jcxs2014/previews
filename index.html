@@ -35,13 +35,23 @@
   footer{margin-top:12mm;padding-top:5mm;border-top:1px solid var(--line);
     font-size:8.8pt;color:var(--ink3);line-height:1.7;}
   footer a{color:var(--ink2);}
+
+  .langbar{display:flex;justify-content:flex-end;margin:0 0 6mm;}
+  .langbar button{font-family:inherit;font-size:9pt;padding:1.4mm 4mm;border:1px solid var(--line);
+    background:#fff;color:var(--ink2);cursor:pointer;line-height:1.3;}
+  .langbar button+button{border-left:0;}
+  .langbar button.on{background:var(--ink);color:#fff;border-color:var(--ink);}
 </style>
 </head>
 <body>
 <main>
+  <div class="langbar noprint">
+    <button type="button" data-lang="zh" class="on">中文</button><button type="button" data-lang="en">English</button>
+  </div>
+
   <header>
     <h1>Previews</h1>
-    <p>临时预览的集中存放处：每份预览一个目录，入口统一为 <code>&lt;slug&gt;/index.html</code>。<br>
+    <p data-i18n="hub.lead">临时预览的集中存放处：每份预览一个目录，入口统一为 <code>&lt;slug&gt;/index.html</code>。<br>
        推送即部署，用于在手机上或发给同事当场打开看效果。</p>
   </header>
 
@@ -49,21 +59,61 @@
 
     <a class="card" href="badges/">
       <div class="top">
-        <span class="t">DAMPE Workshop 2026 · 会议名牌</span>
+        <span class="t" data-i18n="hub.card.title">DAMPE Workshop 2026 · 会议名牌</span>
         <span class="tag">Indico2026</span>
         <span class="d">2026-11-30</span>
       </div>
-      <p class="desc">六套版式：A 机构带 / B 会名顶置 / C 双线框 / D 极简大字为基底，E 卫星通栏、F 星空满版为卫星图试排。
+      <p class="desc" data-i18n="hub.card.desc">六套版式：A 机构带 / B 会名顶置 / C 双线框 / D 极简大字为基底，E 卫星通栏、F 星空满版为卫星图试排。
         单张 95×138 mm，A4 一页四张（2×2），屏幕按 1:1 实尺显示，可直接打印裁切。</p>
-      <div class="go">打开预览 →</div>
+      <div class="go" data-i18n="hub.card.go">打开预览 →</div>
     </a>
 
   </div>
 
-  <footer>
+  <footer data-i18n="hub.footer">
     源码：<a href="https://github.com/jcxs2014/previews">github.com/jcxs2014/previews</a>　·
     本页只做索引，不含构建步骤；改动提交后由 Cloudflare 自动发布。
   </footer>
 </main>
+<script>
+(function () {
+  var EN = {
+    "hub.lead": `A single place for temporary previews: one directory per preview, entry point always <code>&lt;slug&gt;/index.html</code>.<br>
+       Push to deploy \u2014 handy for opening on a phone or handing to a colleague to look at on the spot.`,
+    "hub.card.title": `DAMPE Workshop 2026 \u00b7 Conference badges`,
+    "hub.card.desc": `Six layouts: A institutional band / B event title on top / C double-rule frame / D minimal, large type as the base designs; E satellite band and F full-bleed starfield as satellite-image trials.
+       Each card 95 \u00d7 138 mm, four per A4 (2\u00d72), shown at actual size on screen and ready to print and trim.`,
+    "hub.card.go": `Open preview \u2192`,
+    "hub.footer": `Source: <a href="https://github.com/jcxs2014/previews">github.com/jcxs2014/previews</a> \u00b7 this page is only an index and has no build step; a push is published by Cloudflare automatically.`
+  };
+
+  var ZH_TITLE = document.title;
+  var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+  var ZH = {};
+  nodes.forEach(function (el) { ZH[el.getAttribute("data-i18n")] = el.innerHTML; });
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".langbar button"));
+
+  function apply(lang) {
+    var en = lang === "en";
+    document.documentElement.lang = en ? "en" : "zh-CN";
+    nodes.forEach(function (el) {
+      var t = en ? EN[el.getAttribute("data-i18n")] : ZH[el.getAttribute("data-i18n")];
+      if (t != null) el.innerHTML = t;
+    });
+    buttons.forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-lang") === lang);
+    });
+    try { localStorage.setItem("preview-lang", lang); } catch (e) {}
+  }
+
+  var want = new URLSearchParams(location.search).get("lang");
+  if (!want) { try { want = localStorage.getItem("preview-lang"); } catch (e) {} }
+  apply(want === "en" ? "en" : "zh");
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+  });
+})();
+</script>
 </body>
 </html>

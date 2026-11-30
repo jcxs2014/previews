@@ -174,6 +174,22 @@
   @media screen and (max-width:559px){ .sheet,.sechead{zoom:.56;} }
   @media screen and (max-width:479px){ .sheet,.sechead{zoom:.48;} }
 
+  /* ── 语言切换（屏幕可见，打印隐藏） ── */
+  .langbar{max-width:226mm;margin:0 auto;padding:7mm 8mm 0;display:flex;justify-content:flex-end;}
+  .langbar button{font-family:inherit;font-size:9pt;padding:1.5mm 4.5mm;border:1px solid #c9cfd8;
+    background:#fff;color:#444;cursor:pointer;line-height:1.3;}
+  .langbar button+button{border-left:0;}
+  .langbar button.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+  html[lang="en"] table.cmp{font-size:8.3pt;}
+  html[lang="en"] .doc .meta{font-size:9.2pt;}
+  /* 英文更长，重分配列宽（表头内联 width 需 !important 覆盖） */
+  html[lang="en"] table.cmp th:nth-child(1){width:14% !important;}
+  html[lang="en"] table.cmp th:nth-child(2){width:24% !important;}
+  html[lang="en"] table.cmp th:nth-child(3){width:15% !important;}
+  html[lang="en"] table.cmp th:nth-child(4){width:20% !important;}
+  html[lang="en"] table.cmp th:nth-child(5){width:12% !important;}
+  html[lang="en"] table.cmp th:nth-child(6){width:15% !important;}
+
   /* ── 打印 ── */
   @page{size:A4;margin:0;}
   @media print{
@@ -188,9 +204,13 @@
 </head>
 <body>
 
+<div class="langbar noprint">
+  <button type="button" data-lang="zh" class="on">中文</button><button type="button" data-lang="en">English</button>
+</div>
+
 <div class="doc">
-  <h1>DAMPE Workshop 2026 · 会议名牌方案</h1>
-  <div class="meta">
+  <h1 data-i18n="doc.h1">DAMPE Workshop 2026 · 会议名牌方案</h1>
+  <div class="meta" data-i18n="doc.meta">
     <b>六套</b>：A–D 为基础版式，E / F 为卫星图试排｜规格：<b>95 × 138 mm</b>，A4 一页 <b>4 张</b>（2×2）｜页边距 8 / 8.5 mm，张间距 4 mm｜每张带浅灰裁切参考线<br>
     机构标识：<b>INFN — Sezione di Perugia</b> 与 <b>Università degli Studi di Perugia</b> 校徽，均取自 <b>Indico 事件页材料包</b>（资源 <code>241809</code> / <code>241807</code>，透明 PNG，与首页那排 logo 同一份）；DAMPE 用合作组圆形标识（dampe.ustc.edu.cn，透明 PNG）<br>
     Logo 尺寸按各自视觉重量分配：INFN 带三行小字、按比例最吃亏，给最大高度；校徽是圆章、缩小仍可辨；DAMPE 深底白字、对比强，可比校徽再小一档<br>
@@ -198,95 +218,95 @@
     样例姓名/单位为<b>排版样本</b>，不是实际名单
   </div>
 
-  <div class="hint">
+  <div class="hint" data-i18n="doc.hint">
     <b>怎么打印</b>：Chrome → 打印 → 纸张 A4、缩放 <b>100%</b>（不要「适合页面」）、边距 <b>无</b>、勾「背景图形」。
     下方每套方案各占一页，打印时说明文字自动隐藏。<br>
     <b>建议耗材</b>：200–250 g 白卡（或 160 g 铜版纸覆哑膜），配 100×140 mm 胸卡套 + 挂绳；沿浅灰线裁切，成品 95×138 mm 正好略小于套内尺寸、不会拱边。
   </div>
 
-  <h2>六套方案怎么选</h2>
+  <h2 data-i18n="doc.h2a">六套方案怎么选</h2>
   <table class="cmp">
     <tr>
-      <th style="width:12%">方案</th>
-      <th style="width:26%">版式要点</th>
-      <th style="width:17%">承载信息</th>
-      <th style="width:22%">适合场景 / 优点</th>
-      <th style="width:12%">彩色墨量</th>
-      <th style="width:11%">主要不足</th>
+      <th style="width:12%" data-i18n="cmp.01">方案</th>
+      <th style="width:26%" data-i18n="cmp.02">版式要点</th>
+      <th style="width:17%" data-i18n="cmp.03">承载信息</th>
+      <th style="width:22%" data-i18n="cmp.04">适合场景 / 优点</th>
+      <th style="width:12%" data-i18n="cmp.05">彩色墨量</th>
+      <th style="width:11%" data-i18n="cmp.06">主要不足</th>
     </tr>
     <tr>
-      <td><b>A</b> 机构带</td>
-      <td>三 logo 一排压在 22 mm 带上（INFN 16 / 校徽 14 / DAMPE 13 mm），姓名居中，底部浅蓝信息条 + INFN 蓝压线</td>
-      <td>姓名 / 单位 / 会名 / 日期地点</td>
-      <td>最像正式学术会；三个机构一眼并列，黑白打印也不塌</td>
-      <td class="c">低<br><span class="tag infn">仅底条</span></td>
-      <td>版式方向单一，姓名不是最大字</td>
+      <td data-i18n="cmp.07"><b>A</b> 机构带</td>
+      <td data-i18n="cmp.08">三 logo 一排压在 22 mm 带上（INFN 16 / 校徽 14 / DAMPE 13 mm），姓名居中，底部浅蓝信息条 + INFN 蓝压线</td>
+      <td data-i18n="cmp.09">姓名 / 单位 / 会名 / 日期地点</td>
+      <td data-i18n="cmp.10">最像正式学术会；三个机构一眼并列，黑白打印也不塌</td>
+      <td class="c" data-i18n="cmp.11">低<br><span class="tag infn">仅底条</span></td>
+      <td data-i18n="cmp.12">版式方向单一，姓名不是最大字</td>
     </tr>
     <tr>
-      <td><b>B</b> 会名顶置</td>
-      <td>会名 + 日期顶格压在黑细线上，姓名左对齐，三 logo 沉到底部（INFN 15 mm），零色块</td>
-      <td>姓名 / 单位 / 会名 / 日期地点</td>
-      <td>会名先入眼，机构落在胸前最低处；全白底，裁切最省心</td>
-      <td class="c">极低<br><span class="tag unipg">无块面</span></td>
-      <td>左对齐遇超长单位要缩行</td>
+      <td data-i18n="cmp.13"><b>B</b> 会名顶置</td>
+      <td data-i18n="cmp.14">会名 + 日期顶格压在黑细线上，姓名左对齐，三 logo 沉到底部（INFN 15 mm），零色块</td>
+      <td data-i18n="cmp.15">姓名 / 单位 / 会名 / 日期地点</td>
+      <td data-i18n="cmp.16">会名先入眼，机构落在胸前最低处；全白底，裁切最省心</td>
+      <td class="c" data-i18n="cmp.17">极低<br><span class="tag unipg">无块面</span></td>
+      <td data-i18n="cmp.18">左对齐遇超长单位要缩行</td>
     </tr>
     <tr>
-      <td><b>C</b> 双线框</td>
-      <td>4 mm 内嵌双线框，框内全部居中：logo 排 → 姓名 → 单位 → 短横线 + 会名</td>
-      <td>姓名 / 单位 / 会名 / 日期</td>
-      <td>最正式，接近证书气质；框在内侧，裁偏 1–2 mm 也看不出</td>
-      <td class="c">极低<br><span class="tag unipg">细线</span></td>
-      <td>仪式感强，换句话说偏保守</td>
+      <td data-i18n="cmp.19"><b>C</b> 双线框</td>
+      <td data-i18n="cmp.20">4 mm 内嵌双线框，框内全部居中：logo 排 → 姓名 → 单位 → 短横线 + 会名</td>
+      <td data-i18n="cmp.21">姓名 / 单位 / 会名 / 日期</td>
+      <td data-i18n="cmp.22">最正式，接近证书气质；框在内侧，裁偏 1–2 mm 也看不出</td>
+      <td class="c" data-i18n="cmp.23">极低<br><span class="tag unipg">细线</span></td>
+      <td data-i18n="cmp.24">仪式感强，换句话说偏保守</td>
     </tr>
     <tr>
-      <td><b>D</b> 极简大字</td>
-      <td>无任何线框色块：三 logo 小排（INFN 13 mm）在顶，36 pt 姓名居中（长名降 32 pt），底部一行灰字会名</td>
-      <td>姓名 / 单位 / 会名 / 日期</td>
-      <td>远距离认人最清楚；纯留白，黑白打印最干净</td>
-      <td class="c">最低<br><span class="tag infn">仅 logo</span></td>
-      <td>信息最少；两名以上会断行</td>
+      <td data-i18n="cmp.25"><b>D</b> 极简大字</td>
+      <td data-i18n="cmp.26">无任何线框色块：三 logo 小排（INFN 13 mm）在顶，36 pt 姓名居中（长名降 32 pt），底部一行灰字会名</td>
+      <td data-i18n="cmp.27">姓名 / 单位 / 会名 / 日期</td>
+      <td data-i18n="cmp.28">远距离认人最清楚；纯留白，黑白打印最干净</td>
+      <td class="c" data-i18n="cmp.29">最低<br><span class="tag infn">仅 logo</span></td>
+      <td data-i18n="cmp.30">信息最少；两名以上会断行</td>
     </tr>
     <tr>
-      <td><b>E</b> 卫星通栏<br><i>试</i></td>
-      <td>上半幅 54 mm 放 DAMPE 在轨图（整颗卫星不裁），下缘渐白接姓名；三 logo 落到底部</td>
-      <td>姓名 / 单位 / 会名 / 日期地点</td>
-      <td>有主题又不牺牲白底可读性；胸卡上远看仍是白卡</td>
-      <td class="c">中<br><span class="tag acc">半幅照片</span></td>
-      <td>依赖一张能印刷的原图</td>
+      <td data-i18n="cmp.31"><b>E</b> 卫星通栏<br><i>试</i></td>
+      <td data-i18n="cmp.32">上半幅 54 mm 放 DAMPE 在轨图（整颗卫星不裁），下缘渐白接姓名；三 logo 落到底部</td>
+      <td data-i18n="cmp.33">姓名 / 单位 / 会名 / 日期地点</td>
+      <td data-i18n="cmp.34">有主题又不牺牲白底可读性；胸卡上远看仍是白卡</td>
+      <td class="c" data-i18n="cmp.35">中<br><span class="tag acc">半幅照片</span></td>
+      <td data-i18n="cmp.36">依赖一张能印刷的原图</td>
     </tr>
     <tr>
-      <td><b>F</b> 星空满版<br><i>试</i></td>
-      <td>整卡深底，卫星压在姓名上方，地球弧线作过渡，三 logo 与会名落在底部白板</td>
-      <td>姓名 / 单位 / 会名 / 日期地点</td>
-      <td>最抢眼，挂胸前一眼认出是这颗卫星</td>
-      <td class="c">高<br><span class="tag acc">满版深色</span></td>
-      <td>费墨；普通喷墨打深色会有条纹</td>
+      <td data-i18n="cmp.37"><b>F</b> 星空满版<br><i>试</i></td>
+      <td data-i18n="cmp.38">整卡深底，卫星压在姓名上方，地球弧线作过渡，三 logo 与会名落在底部白板</td>
+      <td data-i18n="cmp.39">姓名 / 单位 / 会名 / 日期地点</td>
+      <td data-i18n="cmp.40">最抢眼，挂胸前一眼认出是这颗卫星</td>
+      <td class="c" data-i18n="cmp.41">高<br><span class="tag acc">满版深色</span></td>
+      <td data-i18n="cmp.42">费墨；普通喷墨打深色会有条纹</td>
     </tr>
   </table>
 
-  <h2>横切选项（可加在任一方案上）</h2>
+  <h2 data-i18n="doc.h2b">横切选项（可加在任一方案上）</h2>
   <ul>
-    <li><b>角色色标</b>：Organizer 红 <span class="tag acc">#E42528</span>、Speaker 蓝 <span class="tag infn">#0073BE</span>、Participant 灰 <span class="tag unipg">#6B7280</span>。任一方案都能在单位下方加 3 mm 细色条，不改变版式骨架。</li>
-    <li><b>二维码 / 报名号</b>：需要签到核销时，在右下角 15 mm 见方放 QR，编号 <code>#12</code> 用 8 pt 灰字压在角上——位置固定，不挤版心。</li>
-    <li><b>双面</b>：正面姓名，背面印当天日程要点 / 场地平面 / Wi-Fi 与午餐地点。背后信息一次定稿全会通用，成本只多一张纸。</li>
-    <li><b>姓名语言</b>：只用拼音（与 Indico、邀请函、timetable 一致），不印中文名——中文名无可靠来源，猜错一个字代价太大。</li>
+    <li data-i18n="cross.1"><b>角色色标</b>：Organizer 红 <span class="tag acc">#E42528</span>、Speaker 蓝 <span class="tag infn">#0073BE</span>、Participant 灰 <span class="tag unipg">#6B7280</span>。任一方案都能在单位下方加 3 mm 细色条，不改变版式骨架。</li>
+    <li data-i18n="cross.2"><b>二维码 / 报名号</b>：需要签到核销时，在右下角 15 mm 见方放 QR，编号 <code>#12</code> 用 8 pt 灰字压在角上——位置固定，不挤版心。</li>
+    <li data-i18n="cross.3"><b>双面</b>：正面姓名，背面印当天日程要点 / 场地平面 / Wi-Fi 与午餐地点。背后信息一次定稿全会通用，成本只多一张纸。</li>
+    <li data-i18n="cross.4"><b>姓名语言</b>：只用拼音（与 Indico、邀请函、timetable 一致），不印中文名——中文名无可靠来源，猜错一个字代价太大。</li>
   </ul>
 
-  <h2>需要你定的四件事</h2>
+  <h2 data-i18n="doc.h2c">需要你定的四件事</h2>
   <ul>
-    <li>① <b>选哪一套</b>（也可「A 打底 + B 的沉底 logo」「E 的通栏 + A 的底条」这类组合）。</li>
-    <li>② <b>要不要角色色标</b>：要的话得先定「谁算 Organizer / Speaker」——报告人已有名单（42 条 / 37 人），Organizer 只有 INFN 佩鲁贾几位。</li>
-    <li>③ <b>要不要 QR 与编号</b>：QR 指向哪里（事件首页 / 个人报名页 / 什么也不指），定了才做码。</li>
-    <li>④ <b>单面还是双面</b>；双面的话背面放什么。</li>
+    <li data-i18n="todo.1">① <b>选哪一套</b>（也可「A 打底 + B 的沉底 logo」「E 的通栏 + A 的底条」这类组合）。</li>
+    <li data-i18n="todo.2">② <b>要不要角色色标</b>：要的话得先定「谁算 Organizer / Speaker」——报告人已有名单（42 条 / 37 人），Organizer 只有 INFN 佩鲁贾几位。</li>
+    <li data-i18n="todo.3">③ <b>要不要 QR 与编号</b>：QR 指向哪里（事件首页 / 个人报名页 / 什么也不指），定了才做码。</li>
+    <li data-i18n="todo.4">④ <b>单面还是双面</b>；双面的话背面放什么。</li>
   </ul>
-  <p style="margin-top:4mm;color:#666;font-size:9.4pt;">下面六页是实尺预览（1:1）。波形是屏幕上的阴影，打印不会出现。</p>
+  <p data-i18n="doc.scale" style="margin-top:4mm;color:#666;font-size:9.4pt;">下面六页是实尺预览（1:1）。波形是屏幕上的阴影，打印不会出现。</p>
 </div>
 
 <!-- ══════════ 方案 A ══════════ -->
 <div class="sechead doc">
-  <div class="t">方案 A · 机构带</div>
-  <div class="s">三 logo 压顶（22 mm 带），姓名居中，底部浅蓝信息条 + INFN 蓝压线</div>
-  <div class="kv"><b>墨量</b> 低（仅底部色带）｜<b>姓名</b> 32 pt｜<b>黑白打印</b> 可读｜<b>成品观感</b> 稳重、最像正式学术会</div>
+  <div class="t" data-i18n="secA.t">方案 A · 机构带</div>
+  <div class="s" data-i18n="secA.s">三 logo 压顶（22 mm 带），姓名居中，底部浅蓝信息条 + INFN 蓝压线</div>
+  <div class="kv" data-i18n="secA.kv"><b>墨量</b> 低（仅底部色带）｜<b>姓名</b> 32 pt｜<b>黑白打印</b> 可读｜<b>成品观感</b> 稳重、最像正式学术会</div>
 </div>
 <div class="sheet">
   <div class="badge b-a">
@@ -353,9 +373,9 @@
 
 <!-- ══════════ 方案 B ══════════ -->
 <div class="sechead doc">
-  <div class="t">方案 B · 会名顶置</div>
-  <div class="s">会名与日期顶格压在黑细线上，姓名左对齐，三个 logo 沉到底部</div>
-  <div class="kv"><b>墨量</b> 极低（无块面）｜<b>姓名</b> 30 pt｜<b>成品观感</b> 干净、会名优先｜<b>裁切</b> 四边全白，最不容易露边</div>
+  <div class="t" data-i18n="secB.t">方案 B · 会名顶置</div>
+  <div class="s" data-i18n="secB.s">会名与日期顶格压在黑细线上，姓名左对齐，三个 logo 沉到底部</div>
+  <div class="kv" data-i18n="secB.kv"><b>墨量</b> 极低（无块面）｜<b>姓名</b> 30 pt｜<b>成品观感</b> 干净、会名优先｜<b>裁切</b> 四边全白，最不容易露边</div>
 </div>
 <div class="sheet">
   <div class="badge b-b">
@@ -418,9 +438,9 @@
 
 <!-- ══════════ 方案 C ══════════ -->
 <div class="sechead doc">
-  <div class="t">方案 C · 双线框</div>
-  <div class="s">内嵌双线框，框内居中：logo 排 → 姓名 → 单位 → 短横线 + 会名</div>
-  <div class="kv"><b>墨量</b> 极低（仅细线）｜<b>姓名</b> 29 pt｜<b>成品观感</b> 正式、证书气质｜<b>裁切</b> 框在内侧 4 mm，裁偏看不出</div>
+  <div class="t" data-i18n="secC.t">方案 C · 双线框</div>
+  <div class="s" data-i18n="secC.s">内嵌双线框，框内居中：logo 排 → 姓名 → 单位 → 短横线 + 会名</div>
+  <div class="kv" data-i18n="secC.kv"><b>墨量</b> 极低（仅细线）｜<b>姓名</b> 29 pt｜<b>成品观感</b> 正式、证书气质｜<b>裁切</b> 框在内侧 4 mm，裁偏看不出</div>
 </div>
 <div class="sheet">
   <div class="badge b-c">
@@ -503,9 +523,9 @@
 
 <!-- ══════════ 方案 D ══════════ -->
 <div class="sechead doc">
-  <div class="t">方案 D · 极简大字</div>
-  <div class="s">无任何线框色块，只有 logo 排、姓名、单位、一行会名，全靠留白分组</div>
-  <div class="kv"><b>墨量</b> 最低｜<b>姓名</b> 36 pt（长名降 32 pt）｜<b>成品观感</b> 最干净的远距离识别｜<b>代价</b> 信息最少</div>
+  <div class="t" data-i18n="secD.t">方案 D · 极简大字</div>
+  <div class="s" data-i18n="secD.s">无任何线框色块，只有 logo 排、姓名、单位、一行会名，全靠留白分组</div>
+  <div class="kv" data-i18n="secD.kv"><b>墨量</b> 最低｜<b>姓名</b> 36 pt（长名降 32 pt）｜<b>成品观感</b> 最干净的远距离识别｜<b>代价</b> 信息最少</div>
 </div>
 <div class="sheet">
   <div class="badge b-d">
@@ -572,9 +592,9 @@
 
 <!-- ══════════ 方案 E ══════════ -->
 <div class="sechead doc">
-  <div class="t">方案 E · 卫星通栏（试）</div>
-  <div class="s">上半幅放 DAMPE 在轨图，下缘渐白接到姓名；三 logo 落到底部</div>
-  <div class="kv"><b>墨量</b> 中（半幅照片）｜<b>姓名</b> 31 pt｜<b>成品观感</b> 有主题、又不牺牲白底可读性｜<b>前提</b> 要一张能印刷的原图</div>
+  <div class="t" data-i18n="secE.t">方案 E · 卫星通栏（试）</div>
+  <div class="s" data-i18n="secE.s">上半幅放 DAMPE 在轨图，下缘渐白接到姓名；三 logo 落到底部</div>
+  <div class="kv" data-i18n="secE.kv"><b>墨量</b> 中（半幅照片）｜<b>姓名</b> 31 pt｜<b>成品观感</b> 有主题、又不牺牲白底可读性｜<b>前提</b> 要一张能印刷的原图</div>
 </div>
 <div class="sheet">
   <div class="badge b-e">
@@ -645,9 +665,9 @@
 
 <!-- ══════════ 方案 F ══════════ -->
 <div class="sechead doc">
-  <div class="t">方案 F · 星空满版（试）</div>
-  <div class="s">深底白字，卫星压在姓名上方，三 logo 与会名落在底部白板上</div>
-  <div class="kv"><b>墨量</b> 高（大面积深色）｜<b>姓名</b> 30 pt 白字｜<b>成品观感</b> 最抢眼｜<b>代价</b> 满版深色费墨，普通打印机会有条纹</div>
+  <div class="t" data-i18n="secF.t">方案 F · 星空满版（试）</div>
+  <div class="s" data-i18n="secF.s">深底白字，卫星压在姓名上方，三 logo 与会名落在底部白板上</div>
+  <div class="kv" data-i18n="secF.kv"><b>墨量</b> 高（大面积深色）｜<b>姓名</b> 30 pt 白字｜<b>成品观感</b> 最抢眼｜<b>代价</b> 满版深色费墨，普通打印机会有条纹</div>
 </div>
 <div class="sheet">
   <div class="badge b-f">
@@ -727,6 +747,139 @@
     </div>
   </div>
 </div>
+
+<script>
+(function () {
+  var EN = {
+    "doc.title": `DAMPE Workshop 2026 \u00b7 Badge Layouts (six options \u00b7 four per A4)`,
+    "doc.h1": `DAMPE Workshop 2026 \u00b7 Conference Badges`,
+    "doc.meta": `<b>Six layouts</b>: A\u2013D are base designs, E / F are satellite-image trials\uFF5CSize <b>95 \u00d7 138 mm</b>, <b>4 per A4</b> (2\u00d72)\uFF5Cmargins 8 / 8.5 mm, 4 mm gutter\uFF5Ceach card carries a light grey trim guide<br>
+      Institutional marks: <b>INFN \u2014 Sezione di Perugia</b> and the <b>Universit\u00e0 degli Studi di Perugia</b> crest, both from the <b>Indico event material package</b> (resources <code>241809</code> / <code>241807</code>, transparent PNG, the same files as the logo row on the homepage); DAMPE uses the collaboration's round mark (dampe.ustc.edu.cn, transparent PNG)<br>
+      Logo heights follow optical weight: the INFN lockup carries three lines of small type and goes illegible first, so it gets the most height; the crest is a round seal and survives shrinking; the DAMPE mark is white on dark with strong contrast, so it sits one step below the crest<br>
+      Satellite image (E / F): <b>Figure 1 of the DAMPE entry on eoPortal</b>, captioned \u201cArtist\u2019s rendition of the DAMPE spacecraft in orbit (image credit: CAS)\u201d, 1747 \u00d7 1167 px / 334 KB, stored at <code>badges/assets/dampe-satellite-cas.jpg</code>. At 95 mm wide this works out to <b>467 dpi</b>, enough for 300 dpi print. The earlier 1080 \u00d7 608 screenshot is kept as <code>dampe-satellite-clip.jpg</code> for reference only and is no longer used<br>
+      Sample names and affiliations are <b>typesetting samples</b>, not the actual participant list`,
+    "doc.hint": `<b>How to print</b>: Chrome \u2192 Print \u2192 paper A4, scale <b>100%</b> (not \u201cFit to page\u201d), margins <b>None</b>, tick \u201cBackground graphics\u201d. Each layout below occupies one page; the explanatory text hides itself when printing.<br>
+      <b>Stock</b>: 200\u2013250 gsm white card (or 160 gsm coated, matte laminated), with a 100\u00d7140 mm badge holder and lanyard; cut along the light grey lines \u2014 95 \u00d7 138 mm sits just inside the holder and will not buckle.`,
+    "doc.h2a": `How to choose among the six`,
+    "doc.h2b": `Cross-cutting options (can be added to any layout)`,
+    "doc.h2c": `Four decisions I need from you`,
+    "doc.scale": `The six pages below are actual size (1:1). The drop shadow is a screen effect and will not appear in print.`,
+
+    "cmp.01": `Layout`,
+    "cmp.02": `What defines it`,
+    "cmp.03": `Information carried`,
+    "cmp.04": `Best for`,
+    "cmp.05": `Colour ink`,
+    "cmp.06": `Main drawback`,
+
+    "cmp.07": `<b>A</b> Institutional band`,
+    "cmp.08": `Three logos in a row on a 22 mm band (INFN 16 / crest 14 / DAMPE 13 mm), name centred, pale blue footer with an INFN-blue rule`,
+    "cmp.09": `Name / Affiliation / Event / Date &amp; place`,
+    "cmp.10": `The most conventional academic look; the three institutions read side by side, and it holds up in black and white`,
+    "cmp.11": `Low<br><span class="tag infn">Footer only</span>`,
+    "cmp.12": `Single layout direction; the name is not the largest element`,
+
+    "cmp.13": `<b>B</b> Event title on top`,
+    "cmp.14": `Event name and date set flush on a fine black rule, name left-aligned, three logos sunk to the bottom (INFN 15 mm), no colour blocks`,
+    "cmp.15": `Name / Affiliation / Event / Date &amp; place`,
+    "cmp.16": `The event registers first, institutions sit lowest on the chest; all-white ground, the most forgiving to trim`,
+    "cmp.17": `Very low<br><span class="tag unipg">No blocks</span>`,
+    "cmp.18": `Left alignment forces a smaller size on very long affiliations`,
+
+    "cmp.19": `<b>C</b> Double-rule frame`,
+    "cmp.20": `Inset 4 mm double-rule frame, all centred inside: logo row \u2192 name \u2192 affiliation \u2192 short rule + event name`,
+    "cmp.21": `Name / Affiliation / Event / Date`,
+    "cmp.22": `The most formal, close to a certificate; the frame sits inside the trim, so a 1\u20132 mm offset stays invisible`,
+    "cmp.23": `Very low<br><span class="tag unipg">Hairlines</span>`,
+    "cmp.24": `Ceremonial, which also means conservative`,
+
+    "cmp.25": `<b>D</b> Minimal, large type`,
+    "cmp.26": `No rules or blocks: a small logo row on top (INFN 13 mm), 36 pt name centred (32 pt for long names), one grey line of event text below`,
+    "cmp.27": `Name / Affiliation / Event / Date`,
+    "cmp.28": `Clearest at a distance; pure white space, cleanest in black and white`,
+    "cmp.29": `Lowest<br><span class="tag infn">Logos only</span>`,
+    "cmp.30": `Least information; two-line names break the rhythm`,
+
+    "cmp.31": `<b>E</b> Satellite band<br><i>trial</i>`,
+    "cmp.32": `Top 54 mm carries the DAMPE in-orbit image (whole spacecraft, uncropped) fading to white where the name begins; three logos at the bottom`,
+    "cmp.33": `Name / Affiliation / Event / Date &amp; place`,
+    "cmp.34": `On-theme without giving up legibility on white; from across a room it still reads as a white card`,
+    "cmp.35": `Medium<br><span class="tag acc">Half-page photo</span>`,
+    "cmp.36": `Depends on a print-quality original`,
+
+    "cmp.37": `<b>F</b> Full-bleed starfield<br><i>trial</i>`,
+    "cmp.38": `Whole card dark, spacecraft above the name, Earth\u2019s limb as the transition, logos and event name on a white plate at the bottom`,
+    "cmp.39": `Name / Affiliation / Event / Date &amp; place`,
+    "cmp.40": `The most eye-catching; the spacecraft is recognisable at a glance`,
+    "cmp.41": `High<br><span class="tag acc">Full dark coverage</span>`,
+    "cmp.42": `Ink-heavy; office inkjets band on large dark areas`,
+
+    "cross.1": `<b>Role colour</b>: Organizer red <span class="tag acc">#E42528</span>, Speaker blue <span class="tag infn">#0073BE</span>, Participant grey <span class="tag unipg">#6B7280</span>. Any layout can take a 3 mm colour bar under the affiliation without changing its skeleton.`,
+    "cross.2": `<b>QR code / registration number</b>: where check-in scanning is needed, put a 15 mm QR in the bottom-right corner with the number <code>#12</code> in 8 pt grey over it \u2014 a fixed position that does not crowd the centre.`,
+    "cross.3": `<b>Double-sided</b>: name on the front, the day\u2019s programme highlights / venue plan / Wi-Fi and lunch details on the back. The back is identical for everyone, so it costs one extra sheet.`,
+    "cross.4": `<b>Name language</b>: romanised names only, consistent with Indico, the invitation letters and the timetable. Chinese characters are not printed \u2014 there is no reliable source for them, and one wrong character is costly.`,
+
+    "todo.1": `\u2460 <b>Which layout</b> (combinations work too: \u201cA\u2019s base with B\u2019s sunken logos\u201d, \u201cE\u2019s band with A\u2019s footer\u201d).`,
+    "todo.2": `\u2461 <b>Role colour or not</b>: if yes, first decide who counts as Organizer / Speaker \u2014 the talk list exists (42 entries / 37 people); Organizer is a handful of people from INFN Perugia.`,
+    "todo.3": `\u2462 <b>QR and numbering or not</b>: what should the QR point to (event homepage / personal registration page / nothing); the code follows from that.`,
+    "todo.4": `\u2463 <b>Single or double-sided</b>; and what goes on the back if double.`,
+
+    "secA.t": `Layout A \u00b7 Institutional band`,
+    "secA.s": `Three logos on top (22 mm band), name centred, pale blue footer with an INFN-blue rule`,
+    "secA.kv": `<b>Ink</b> low (footer band only)\uFF5C<b>Name</b> 32 pt\uFF5C<b>B&amp;W</b> legible\uFF5C<b>Feel</b> solid, the most conventional academic look`,
+
+    "secB.t": `Layout B \u00b7 Event title on top`,
+    "secB.s": `Event name and date set flush on a fine black rule, name left-aligned, three logos sunk to the bottom`,
+    "secB.kv": `<b>Ink</b> very low (no blocks)\uFF5C<b>Name</b> 30 pt\uFF5C<b>Feel</b> clean, event first\uFF5C<b>Trim</b> white on all four sides, the most forgiving`,
+
+    "secC.t": `Layout C \u00b7 Double-rule frame`,
+    "secC.s": `Inset double-rule frame, centred inside: logo row \u2192 name \u2192 affiliation \u2192 short rule + event name`,
+    "secC.kv": `<b>Ink</b> very low (hairlines only)\uFF5C<b>Name</b> 29 pt\uFF5C<b>Feel</b> formal, certificate-like\uFF5C<b>Trim</b> frame sits 4 mm inside, offsets invisible`,
+
+    "secD.t": `Layout D \u00b7 Minimal, large type`,
+    "secD.s": `No rules or blocks \u2014 only the logo row, name, affiliation and one line of event text, grouped by white space alone`,
+    "secD.kv": `<b>Ink</b> lowest\uFF5C<b>Name</b> 36 pt (32 pt for long names)\uFF5C<b>Feel</b> cleanest at a distance\uFF5C<b>Cost</b> least information`,
+
+    "secE.t": `Layout E \u00b7 Satellite band (trial)`,
+    "secE.s": `DAMPE in-orbit image across the top half, fading to white where the name begins; three logos at the bottom`,
+    "secE.kv": `<b>Ink</b> medium (half-page photo)\uFF5C<b>Name</b> 31 pt\uFF5C<b>Feel</b> on-theme without losing legibility\uFF5C<b>Requires</b> a print-quality original`,
+
+    "secF.t": `Layout F \u00b7 Full-bleed starfield (trial)`,
+    "secF.s": `Dark ground with white type, spacecraft above the name, logos and event name on a white plate at the bottom`,
+    "secF.kv": `<b>Ink</b> high (large dark area)\uFF5C<b>Name</b> 30 pt white\uFF5C<b>Feel</b> the most striking\uFF5C<b>Cost</b> ink-heavy, office printers band`
+  };
+
+  var ZH_TITLE = document.title;
+  var EN_TITLE = EN["doc.title"] || ZH_TITLE;
+  var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+  var ZH = {};
+  nodes.forEach(function (el) { ZH[el.getAttribute("data-i18n")] = el.innerHTML; });
+
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".langbar button"));
+
+  function apply(lang) {
+    var en = lang === "en";
+    document.documentElement.lang = en ? "en" : "zh-CN";
+    document.title = en ? EN_TITLE : ZH_TITLE;
+    nodes.forEach(function (el) {
+      var t = en ? EN[el.getAttribute("data-i18n")] : ZH[el.getAttribute("data-i18n")];
+      if (t != null) el.innerHTML = t;
+    });
+    buttons.forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-lang") === lang);
+    });
+    try { localStorage.setItem("preview-lang", lang); } catch (e) {}
+  }
+
+  var want = new URLSearchParams(location.search).get("lang");
+  if (!want) { try { want = localStorage.getItem("preview-lang"); } catch (e) {} }
+  apply(want === "en" ? "en" : "zh");
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+  });
+})();
+</script>
 
 </body>
 </html>
