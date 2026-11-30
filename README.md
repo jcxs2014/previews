@@ -125,4 +125,7 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 - `_headers` 路径按**站点根**写：`/badges/assets/*`，写成 `/assets/*` 不命中；中间通配 `/*/assets/*` 有被判非法规则的风险，宁可每个预览写一行。
 - `_headers` 里同一响应命中多条 `Cache-Control` 规则时值会被**逗号拼接**，产生冲突指令且不报错。要覆盖就先用 `! Cache-Control` 摘掉。
 - 素材长缓存 7 天：**换图要换文件名**，同名覆盖看不到变化。
+- 直链 `.html` 会先 **307** 跳到无扩展名路径（Workers Static Assets 默认 `html_handling` 是 auto-trailing-slash，
+  `/badges/badge-set-a.html` → `/badges/badge-set-a`）。浏览器跟着跳，不影响使用；但要 `curl` 核验内容记得加 `-L`，
+  否则拿到的是空 body。PDF 不走这条规则。
 - 单文件上限 25 MB（Free 计划单次部署上限 20,000 个文件）。
