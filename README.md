@@ -37,12 +37,64 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 - **本仓库是发布副本，不是编辑地**。版式改动在源项目里做，改完覆盖到这里，避免两份各自演化。
 - 单文件不要超过 25 MB（Cloudflare 限制）。
 
-## 部署
+## 部署（Cloudflare Pages）
 
-Cloudflare Pages 连接本仓库：
+一次性设置，之后 `git push` 到 `main` 即自动发布。
 
-- Framework preset：`None`
-- Build command：留空
-- Build output directory：`/`
+### 1. 在 Cloudflare 建项目
 
-或在 Workers 里挂 Static Assets，`assets.directory` 指向仓库根目录。
+1. 登录 <https://dash.cloudflare.com> → 左侧 **Workers & Pages** → **Create application**
+2. 选 **Pages** 标签 → **Import an existing Git repository**（部分界面显示 **Connect to Git**）
+3. 选 **GitHub** → 跳转 GitHub 授权页 → 勾 **Only select repositories** → 只选 `jcxs2014/previews` → **Install & Authorize**
+4. 回 Cloudflare，在仓库列表里选 `previews` → **Begin setup**
+
+### 2. 构建参数
+
+| 字段 | 填什么 | 说明 |
+|---|---|---|
+| Project name | `previews` | 决定测试地址 `previews.pages.dev`，与已有 Worker 重名会冲突 |
+| Production branch | `main` | 只有 `main` 触发正式发布，其它分支只生成预览部署 |
+| Framework preset | `None` | 纯静态，不套框架预设 |
+| Build command | `exit 0` | 无构建步骤。留空在某些账号会 fallback 到 `npm run build` 而失败 |
+| Build output directory | `/` | 站点内容就在仓库根。若保存时提示不能为根目录，改填 `.` |
+| Root directory (advanced) | 留空 | 不是 monorepo |
+
+环境变量不填。点 **Save and Deploy**。
+
+### 3. 首次部署核对
+
+日志出现 `Success: Your site was deployed!` 后，逐项确认：
+
+- `https://previews.pages.dev` 索引页列出 `badges` 卡片；
+- `https://previews.pages.dev/badges/` 六套名牌正常渲染，三枚 logo 与卫星图都加载出来（不是破图）；
+- `curl -sI https://previews.pages.dev/badges/` 响应头含 `x-robots-tag: noindex, nofollow`。
+
+404 的唯一常见原因：Build output directory 填成了 `public` / `dist`，而仓库里没有这两个目录。
+
+### 4. 绑子域名
+
+**必须在 Pages 里「添加自定义域」，不能只在 DNS 手加 CNAME** —— 少了关联那一步会一直 522。
+
+1. 项目 → **Custom domains** → **Set up a domain**
+2. 填 `previews.jcxs2014.com` → **Continue**
+3. 若该域名已在同一 Cloudflare 账号托管：自动写一条 proxied CNAME，证书几分钟内自动签发，无需手工操作
+4. 若域名不在 Cloudflare：按页面提示到 DNS 服务商加 `CNAME previews → previews.pages.dev`
+5. 域名状态从 `Initializing` 变 `Active` 即生效
+
+### 5. 发一份新预览
+
+```
+cp -R <源目录>/<预览>/* <slug>/
+# 改根 index.html 的卡片，然后
+git add -A && git commit -m "preview(<slug>): 说明" && git push
+```
+
+推送后约 1 分钟自动部署，刷新 `<域名>/<slug>/` 即可（HTML 已设 `no-cache`，不会被 CDN 缓存挡住）。
+
+### 6. 已知的坑
+
+- `_headers` 的路径按**站点根**写：素材在 `badges/assets/`，规则要写 `/*/assets/*`，写 `/assets/*` 不命中。
+- `_headers` 与 `robots.txt` 必须落在 Build output directory 内（本仓库是根目录），否则不生效。
+- 素材长缓存 7 天：**换图要换文件名**，同名覆盖看不到变化。
+- 单文件上限 25 MB。
+- 公开仓库直接连 Pages 即可；私有仓库需要额外安装 GitHub App 并授权，本项目不需要。

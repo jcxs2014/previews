@@ -5,5 +5,6 @@
 /*.html
   Cache-Control: no-cache
 
-/assets/*
-  Cache-Control: public, max-age=86400
+# 素材在各自的 <slug>/assets/ 下，规则按站点根写；换图请换文件名，否则会被缓存 7 天
+/*/assets/*
+  Cache-Control: public, max-age=604800
