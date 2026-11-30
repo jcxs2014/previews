@@ -1,19 +1,38 @@
 # 不当作静态资源上传的内容。
 #
-# 为什么必须有这个文件：assets.directory 是仓库根，wrangler 会把整棵树都传上去。
-# 实测（auto-web，同样配置）连 .git/index、.git/config、.git/logs/HEAD 都能被公开下载，
-# 也就是整个 git 历史和仓库配置外泄。这里显式排掉。
+# 为什么必须有这个文件：assets.directory 是仓库根时，wrangler 部署阶段**没有**任何兜底排除
+# （源码里 fallbackPatterns 默认空数组，只有 .assetsignore / _headers / _redirects 恒排），
+# 整棵树都会传上去，.git/index、.git/config、.git/logs/HEAD 都能被公开下载。
+# 注意：一旦本文件存在，wrangler 内部那套兜底清单就不再合并，所以这里必须是超集。
 
-# 仓库元数据（最要紧的一条：不禁的话 .git 会整个被公开）
+# ── 仓库元数据（最要紧：不禁的话整个 git 历史可下载）
 .git
 .gitignore
 
-# 构建与部署配置
+# ── 构建与部署配置
 .assetsignore
 wrangler.jsonc
 wrangler.toml
+.wrangler
+.cloudflare
 
-# 说明文档、系统垃圾
+# ── 可能带凭据的文件
+.npmrc
+.env
+.env.*
+
+# ── 依赖与包管理（将来引入构建步骤时会用到）
+node_modules
+package.json
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# ── Cloudflare Pages 迁移遗留的服务端代码，绝不能当静态资源发布
+_worker.js
+_routes.json
+functions
+
+# ── 说明文档、系统垃圾
 README.md
 .DS_Store
-node_modules
