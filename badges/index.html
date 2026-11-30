@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>DAMPE Workshop 2026 · 会议名牌方案（六套 · A4 四张一页）</title>
+<title>DAMPE Workshop 2026 · Badge Layouts (six options · four per A4)</title>
+<meta name="description" content="Six badge layouts for DAMPE Workshop 2026 at INFN Perugia and the University of Perugia: 95 × 138 mm cards, four per A4, actual size and ready to print and trim.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DAMPE Workshop 2026 · Badge Layouts">
+<meta property="og:description" content="Six badge layouts, 95 × 138 mm, four per A4, actual size and ready to print.">
+<meta property="og:url" content="https://previews.natoms.dpdns.org/badges/">
+<meta name="twitter:card" content="summary">
 <style>
   :root{
     --ink:#1a1a1a;
@@ -840,8 +846,9 @@
     "todo.3": `\u2462 <b>Single or double-sided</b>; and what goes on the back if double.`,
   };
 
-  var ZH_TITLE = document.title;
-  var EN_TITLE = EN["doc.title"] || ZH_TITLE;
+  // 静态 <title> 是英文（链接预览/爬虫不执行 JS，只看它）；中文标题在这里显式给出
+  var ZH_TITLE = "DAMPE Workshop 2026 · 会议名牌方案（六套 · A4 四张一页）";
+  var EN_TITLE = EN["doc.title"] || document.title;
   var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
   var ZH = {};
   nodes.forEach(function (el) { ZH[el.getAttribute("data-i18n")] = el.innerHTML; });
