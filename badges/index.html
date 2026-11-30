@@ -37,6 +37,7 @@
   .tag{display:inline-block;padding:.4mm 1.6mm;border-radius:1mm;font-size:7.6pt;color:#fff;}
   .tag.infn{background:var(--infn);}
   .tag.unipg{background:var(--unipg);}
+  .tag.grey{background:#6B7280;}
   .tag.acc{background:var(--accent);}
   .hint{background:#fff;border-left:3px solid var(--infn);padding:3mm 4mm;font-size:9.4pt;
     line-height:1.7;color:#333;margin:4mm 0;}
@@ -211,11 +212,11 @@
 <div class="doc">
   <h1 data-i18n="doc.h1">DAMPE Workshop 2026 · 会议名牌方案</h1>
   <div class="meta" data-i18n="doc.meta">
-    <b>六套</b>：A–D 为基础版式，E / F 为卫星图试排｜规格：<b>95 × 138 mm</b>，A4 一页 <b>4 张</b>（2×2）｜页边距 8 / 8.5 mm，张间距 4 mm｜每张带浅灰裁切参考线<br>
+    <b>六套</b>：A–D 为基础版式，E / F 为卫星图试排｜规格：<b>95 × 138 mm</b>，A4 一页 <b>4 张</b>（2×2）｜页边距 左右 8 / 上下 8.5 mm，张间距 4 mm｜每张带浅灰裁切参考线<br>
     机构标识：<b>INFN — Sezione di Perugia</b> 与 <b>Università degli Studi di Perugia</b> 校徽，均取自 <b>Indico 事件页材料包</b>（资源 <code>241809</code> / <code>241807</code>，透明 PNG，与首页那排 logo 同一份）；DAMPE 用合作组圆形标识（dampe.ustc.edu.cn，透明 PNG）<br>
     Logo 尺寸按各自视觉重量分配：INFN 带三行小字、按比例最吃亏，给最大高度；校徽是圆章、缩小仍可辨；DAMPE 深底白字、对比强，可比校徽再小一档<br>
     卫星图（方案 E / F）：<b>eoPortal 的 DAMPE 条目 Figure 1</b>，图注原话 “Artist’s rendition of the DAMPE spacecraft in orbit (image credit: CAS)”，1747 × 1167 px / 334 KB，存 <code>badges/assets/dampe-satellite-cas.jpg</code>。95 mm 宽印满折合 <b>467 dpi</b>，够 300 dpi 印刷。原贴来的 1080 × 608 截图存为 <code>dampe-satellite-clip.jpg</code> 留作参照，不再用于版面<br>
-    样例姓名/单位为<b>排版样本</b>，不是实际名单
+    样例姓名/单位取自<b>真实名单</b>的前几条，只用于验证排版；<b>整页不要直接当成品发放</b>——只重复了这 4 个人
   </div>
 
   <div class="hint" data-i18n="doc.hint">
@@ -247,7 +248,7 @@
       <td data-i18n="cmp.14">会名 + 日期顶格压在黑细线上，姓名左对齐，三 logo 沉到底部（INFN 15 mm），零色块</td>
       <td data-i18n="cmp.15">姓名 / 单位 / 会名 / 日期地点</td>
       <td data-i18n="cmp.16">会名先入眼，机构落在胸前最低处；全白底，裁切最省心</td>
-      <td class="c" data-i18n="cmp.17">极低<br><span class="tag unipg">无块面</span></td>
+      <td class="c" data-i18n="cmp.17">极低<br><span class="tag infn">无块面</span></td>
       <td data-i18n="cmp.18">左对齐遇超长单位要缩行</td>
     </tr>
     <tr>
@@ -255,7 +256,7 @@
       <td data-i18n="cmp.20">4 mm 内嵌双线框，框内全部居中：logo 排 → 姓名 → 单位 → 短横线 + 会名</td>
       <td data-i18n="cmp.21">姓名 / 单位 / 会名 / 日期</td>
       <td data-i18n="cmp.22">最正式，接近证书气质；框在内侧，裁偏 1–2 mm 也看不出</td>
-      <td class="c" data-i18n="cmp.23">极低<br><span class="tag unipg">细线</span></td>
+      <td class="c" data-i18n="cmp.23">极低<br><span class="tag infn">细线</span></td>
       <td data-i18n="cmp.24">仪式感强，换句话说偏保守</td>
     </tr>
     <tr>
@@ -286,10 +287,10 @@
 
   <h2 data-i18n="doc.h2b">横切选项（可加在任一方案上）</h2>
   <ul>
-    <li data-i18n="cross.1"><b>角色色标</b>：Organizer 红 <span class="tag acc">#E42528</span>、Speaker 蓝 <span class="tag infn">#0073BE</span>、Participant 灰 <span class="tag unipg">#6B7280</span>。任一方案都能在单位下方加 3 mm 细色条，不改变版式骨架。</li>
+    <li data-i18n="cross.1"><b>角色色标</b>：Organizer 红 <span class="tag acc">#E42528</span>、Speaker 蓝 <span class="tag infn">#0073BE</span>、Participant 灰 <span class="tag grey">#6B7280</span>。任一方案都能在单位下方加 3 mm 细色条，不改变版式骨架。</li>
     <li data-i18n="cross.2"><b>二维码 / 报名号</b>：需要签到核销时，在右下角 15 mm 见方放 QR，编号 <code>#12</code> 用 8 pt 灰字压在角上——位置固定，不挤版心。</li>
     <li data-i18n="cross.3"><b>双面</b>：正面姓名，背面印当天日程要点 / 场地平面 / Wi-Fi 与午餐地点。背后信息一次定稿全会通用，成本只多一张纸。</li>
-    <li data-i18n="cross.4"><b>姓名语言</b>：只用拼音（与 Indico、邀请函、timetable 一致），不印中文名——中文名无可靠来源，猜错一个字代价太大。</li>
+    <li data-i18n="cross.4"><b>姓名语言</b>：只用拼音（与 Indico 报名资料、timetable 的拼写一致），不印中文名——中文名无可靠来源，猜错一个字代价太大。</li>
   </ul>
 
   <h2 data-i18n="doc.h2c">需要你定的四件事</h2>
@@ -299,7 +300,7 @@
     <li data-i18n="todo.3">③ <b>要不要 QR 与编号</b>：QR 指向哪里（事件首页 / 个人报名页 / 什么也不指），定了才做码。</li>
     <li data-i18n="todo.4">④ <b>单面还是双面</b>；双面的话背面放什么。</li>
   </ul>
-  <p data-i18n="doc.scale" style="margin-top:4mm;color:#666;font-size:9.4pt;">下面六页是实尺预览（1:1）。波形是屏幕上的阴影，打印不会出现。</p>
+  <p data-i18n="doc.scale" style="margin-top:4mm;color:#666;font-size:9.4pt;">下面六页在宽屏上是实尺预览（1:1）；窗口窄于 880 px 时会自动等比缩小，此时只用来比较版式，不能量尺寸。卡片四周那圈淡影是屏幕效果，打印不会出现。</p>
 </div>
 
 <!-- ══════════ 方案 A ══════════ -->
@@ -753,17 +754,17 @@
   var EN = {
     "doc.title": `DAMPE Workshop 2026 \u00b7 Badge Layouts (six options \u00b7 four per A4)`,
     "doc.h1": `DAMPE Workshop 2026 \u00b7 Conference Badges`,
-    "doc.meta": `<b>Six layouts</b>: A\u2013D are base designs, E / F are satellite-image trials\uFF5CSize <b>95 \u00d7 138 mm</b>, <b>4 per A4</b> (2\u00d72)\uFF5Cmargins 8 / 8.5 mm, 4 mm gutter\uFF5Ceach card carries a light grey trim guide<br>
+    "doc.meta": `<b>Six layouts</b>: A\u2013D are base designs, E / F are satellite-image trials\uFF5CSize <b>95 \u00d7 138 mm</b>, <b>4 per A4</b> (2\u00d72)\uFF5Cmargins 8 mm left/right, 8.5 mm top/bottom, 4 mm gutter\uFF5Ceach card carries a light grey trim guide<br>
       Institutional marks: <b>INFN \u2014 Sezione di Perugia</b> and the <b>Universit\u00e0 degli Studi di Perugia</b> crest, both from the <b>Indico event material package</b> (resources <code>241809</code> / <code>241807</code>, transparent PNG, the same files as the logo row on the homepage); DAMPE uses the collaboration's round mark (dampe.ustc.edu.cn, transparent PNG)<br>
       Logo heights follow optical weight: the INFN lockup carries three lines of small type and goes illegible first, so it gets the most height; the crest is a round seal and survives shrinking; the DAMPE mark is white on dark with strong contrast, so it sits one step below the crest<br>
       Satellite image (E / F): <b>Figure 1 of the DAMPE entry on eoPortal</b>, captioned \u201cArtist\u2019s rendition of the DAMPE spacecraft in orbit (image credit: CAS)\u201d, 1747 \u00d7 1167 px / 334 KB, stored at <code>badges/assets/dampe-satellite-cas.jpg</code>. At 95 mm wide this works out to <b>467 dpi</b>, enough for 300 dpi print. The earlier 1080 \u00d7 608 screenshot is kept as <code>dampe-satellite-clip.jpg</code> for reference only and is no longer used<br>
-      Sample names and affiliations are <b>typesetting samples</b>, not the actual participant list`,
+      Sample names and affiliations are taken from the <b>real participant list</b> (first few entries) and exist only to test the layout; <b>do not print this page as the finished set</b> \u2014 it repeats these four people only`,
     "doc.hint": `<b>How to print</b>: Chrome \u2192 Print \u2192 paper A4, scale <b>100%</b> (not \u201cFit to page\u201d), margins <b>None</b>, tick \u201cBackground graphics\u201d. Each layout below occupies one page; the explanatory text hides itself when printing.<br>
       <b>Stock</b>: 200\u2013250 gsm white card (or 160 gsm coated, matte laminated), with a 100\u00d7140 mm badge holder and lanyard; cut along the light grey lines \u2014 95 \u00d7 138 mm sits just inside the holder and will not buckle.`,
     "doc.h2a": `How to choose among the six`,
     "doc.h2b": `Cross-cutting options (can be added to any layout)`,
     "doc.h2c": `Four decisions I need from you`,
-    "doc.scale": `The six pages below are actual size (1:1). The drop shadow is a screen effect and will not appear in print.`,
+    "doc.scale": `The six pages below are actual size (1:1) on a wide window; below 880 px they scale down proportionally \u2014 compare layouts then, but do not measure. The soft edge around each card is a screen effect and will not appear in print.`,
 
     "cmp.01": `Layout`,
     "cmp.02": `What defines it`,
@@ -783,14 +784,14 @@
     "cmp.14": `Event name and date set flush on a fine black rule, name left-aligned, three logos sunk to the bottom (INFN 15 mm), no colour blocks`,
     "cmp.15": `Name / Affiliation / Event / Date &amp; place`,
     "cmp.16": `The event registers first, institutions sit lowest on the chest; all-white ground, the most forgiving to trim`,
-    "cmp.17": `Very low<br><span class="tag unipg">No blocks</span>`,
+    "cmp.17": `Very low<br><span class="tag infn">No blocks</span>`,
     "cmp.18": `Left alignment forces a smaller size on very long affiliations`,
 
     "cmp.19": `<b>C</b> Double-rule frame`,
     "cmp.20": `Inset 4 mm double-rule frame, all centred inside: logo row \u2192 name \u2192 affiliation \u2192 short rule + event name`,
     "cmp.21": `Name / Affiliation / Event / Date`,
     "cmp.22": `The most formal, close to a certificate; the frame sits inside the trim, so a 1\u20132 mm offset stays invisible`,
-    "cmp.23": `Very low<br><span class="tag unipg">Hairlines</span>`,
+    "cmp.23": `Very low<br><span class="tag infn">Hairlines</span>`,
     "cmp.24": `Ceremonial, which also means conservative`,
 
     "cmp.25": `<b>D</b> Minimal, large type`,
@@ -814,10 +815,10 @@
     "cmp.41": `High<br><span class="tag acc">Full dark coverage</span>`,
     "cmp.42": `Ink-heavy; office inkjets band on large dark areas`,
 
-    "cross.1": `<b>Role colour</b>: Organizer red <span class="tag acc">#E42528</span>, Speaker blue <span class="tag infn">#0073BE</span>, Participant grey <span class="tag unipg">#6B7280</span>. Any layout can take a 3 mm colour bar under the affiliation without changing its skeleton.`,
+    "cross.1": `<b>Role colour</b>: Organizer red <span class="tag acc">#E42528</span>, Speaker blue <span class="tag infn">#0073BE</span>, Participant grey <span class="tag grey">#6B7280</span>. Any layout can take a 3 mm colour bar under the affiliation without changing its skeleton.`,
     "cross.2": `<b>QR code / registration number</b>: where check-in scanning is needed, put a 15 mm QR in the bottom-right corner with the number <code>#12</code> in 8 pt grey over it \u2014 a fixed position that does not crowd the centre.`,
     "cross.3": `<b>Double-sided</b>: name on the front, the day\u2019s programme highlights / venue plan / Wi-Fi and lunch details on the back. The back is identical for everyone, so it costs one extra sheet.`,
-    "cross.4": `<b>Name language</b>: romanised names only, consistent with Indico, the invitation letters and the timetable. Chinese characters are not printed \u2014 there is no reliable source for them, and one wrong character is costly.`,
+    "cross.4": `<b>Name language</b>: romanised names only, spelled as in the Indico registration data and the timetable. Chinese characters are not printed \u2014 there is no reliable source for them, and one wrong character is costly.`,
 
     "todo.1": `\u2460 <b>Which layout</b> (combinations work too: \u201cA\u2019s base with B\u2019s sunken logos\u201d, \u201cE\u2019s band with A\u2019s footer\u201d).`,
     "todo.2": `\u2461 <b>Role colour or not</b>: if yes, first decide who counts as Organizer / Speaker \u2014 the talk list exists (42 entries / 37 people); Organizer is a handful of people from INFN Perugia.`,
