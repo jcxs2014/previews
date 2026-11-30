@@ -288,17 +288,15 @@
   <h2 data-i18n="doc.h2b">横切选项（可加在任一方案上）</h2>
   <ul>
     <li data-i18n="cross.1"><b>角色色标</b>：Organizer 红 <span class="tag acc">#E42528</span>、Speaker 蓝 <span class="tag infn">#0073BE</span>、Participant 灰 <span class="tag grey">#6B7280</span>。任一方案都能在单位下方加 3 mm 细色条，不改变版式骨架。</li>
-    <li data-i18n="cross.2"><b>二维码 / 报名号</b>：需要签到核销时，在右下角 15 mm 见方放 QR，编号 <code>#12</code> 用 8 pt 灰字压在角上——位置固定，不挤版心。</li>
     <li data-i18n="cross.3"><b>双面</b>：正面姓名，背面印当天日程要点 / 场地平面 / Wi-Fi 与午餐地点。背后信息一次定稿全会通用，成本只多一张纸。</li>
     <li data-i18n="cross.4"><b>姓名语言</b>：只用拼音（与 Indico 报名资料、timetable 的拼写一致），不印中文名——中文名无可靠来源，猜错一个字代价太大。</li>
   </ul>
 
-  <h2 data-i18n="doc.h2c">需要你定的四件事</h2>
+  <h2 data-i18n="doc.h2c">需要你定的三件事</h2>
   <ul>
     <li data-i18n="todo.1">① <b>选哪一套</b>（也可「A 打底 + B 的沉底 logo」「E 的通栏 + A 的底条」这类组合）。</li>
     <li data-i18n="todo.2">② <b>要不要角色色标</b>：要的话得先定「谁算 Organizer / Speaker」——报告人已有名单（42 条 / 37 人），Organizer 只有 INFN 佩鲁贾几位。</li>
-    <li data-i18n="todo.3">③ <b>要不要 QR 与编号</b>：QR 指向哪里（事件首页 / 个人报名页 / 什么也不指），定了才做码。</li>
-    <li data-i18n="todo.4">④ <b>单面还是双面</b>；双面的话背面放什么。</li>
+    <li data-i18n="todo.3">③ <b>单面还是双面</b>；双面的话背面放什么。</li>
   </ul>
   <p data-i18n="doc.scale" style="margin-top:4mm;color:#666;font-size:9.4pt;">下面六页在宽屏上是实尺预览（1:1）；窗口窄于 880 px 时会自动等比缩小，此时只用来比较版式，不能量尺寸。卡片四周那圈淡影是屏幕效果，打印不会出现。</p>
 </div>
@@ -763,7 +761,7 @@
       <b>Stock</b>: 200\u2013250 gsm white card (or 160 gsm coated, matte laminated), with a 100\u00d7140 mm badge holder and lanyard; cut along the light grey lines \u2014 95 \u00d7 138 mm sits just inside the holder and will not buckle.`,
     "doc.h2a": `How to choose among the six`,
     "doc.h2b": `Cross-cutting options (can be added to any layout)`,
-    "doc.h2c": `Four decisions I need from you`,
+    "doc.h2c": `Three decisions I need from you`,
     "doc.scale": `The six pages below are actual size (1:1) on a wide window; below 880 px they scale down proportionally \u2014 compare layouts then, but do not measure. The soft edge around each card is a screen effect and will not appear in print.`,
 
     "cmp.01": `Layout`,
@@ -815,39 +813,31 @@
     "cmp.41": `High<br><span class="tag acc">Full dark coverage</span>`,
     "cmp.42": `Ink-heavy; office inkjets band on large dark areas`,
 
+    "secA.t": `Layout A \u00b7 Institutional band`,
+    "secA.s": `Three logos on top (22 mm band), name centred, pale blue footer with an INFN-blue rule`,
+    "secA.kv": `<b>Ink</b> low (footer band only)\uFF5C<b>Name</b> 32 pt\uFF5C<b>B&amp;W</b> legible\uFF5C<b>Feel</b> solid, the most conventional academic look`,
+    "secB.t": `Layout B \u00b7 Event title on top`,
+    "secB.s": `Event name and date set flush on a fine black rule, name left-aligned, three logos sunk to the bottom`,
+    "secB.kv": `<b>Ink</b> very low (no blocks)\uFF5C<b>Name</b> 30 pt\uFF5C<b>Feel</b> clean, event first\uFF5C<b>Trim</b> white on all four sides, the most forgiving`,
+    "secC.t": `Layout C \u00b7 Double-rule frame`,
+    "secC.s": `Inset double-rule frame, centred inside: logo row \u2192 name \u2192 affiliation \u2192 short rule + event name`,
+    "secC.kv": `<b>Ink</b> very low (hairlines only)\uFF5C<b>Name</b> 29 pt\uFF5C<b>Feel</b> formal, certificate-like\uFF5C<b>Trim</b> frame sits 4 mm inside, offsets invisible`,
+    "secD.t": `Layout D \u00b7 Minimal, large type`,
+    "secD.s": `No rules or blocks \u2014 only the logo row, name, affiliation and one line of event text, grouped by white space alone`,
+    "secD.kv": `<b>Ink</b> lowest\uFF5C<b>Name</b> 36 pt (32 pt for long names)\uFF5C<b>Feel</b> cleanest at a distance\uFF5C<b>Cost</b> least information`,
+    "secE.t": `Layout E \u00b7 Satellite band (trial)`,
+    "secE.s": `DAMPE in-orbit image across the top half, fading to white where the name begins; three logos at the bottom`,
+    "secE.kv": `<b>Ink</b> medium (half-page photo)\uFF5C<b>Name</b> 31 pt\uFF5C<b>Feel</b> on-theme without losing legibility\uFF5C<b>Requires</b> a print-quality original`,
+    "secF.t": `Layout F \u00b7 Full-bleed starfield (trial)`,
+    "secF.s": `Dark ground with white type, spacecraft above the name, logos and event name on a white plate at the bottom`,
+    "secF.kv": `<b>Ink</b> high (large dark area)\uFF5C<b>Name</b> 30 pt white\uFF5C<b>Feel</b> the most striking\uFF5C<b>Cost</b> ink-heavy, office printers band`,
     "cross.1": `<b>Role colour</b>: Organizer red <span class="tag acc">#E42528</span>, Speaker blue <span class="tag infn">#0073BE</span>, Participant grey <span class="tag grey">#6B7280</span>. Any layout can take a 3 mm colour bar under the affiliation without changing its skeleton.`,
-    "cross.2": `<b>QR code / registration number</b>: where check-in scanning is needed, put a 15 mm QR in the bottom-right corner with the number <code>#12</code> in 8 pt grey over it \u2014 a fixed position that does not crowd the centre.`,
     "cross.3": `<b>Double-sided</b>: name on the front, the day\u2019s programme highlights / venue plan / Wi-Fi and lunch details on the back. The back is identical for everyone, so it costs one extra sheet.`,
     "cross.4": `<b>Name language</b>: romanised names only, spelled as in the Indico registration data and the timetable. Chinese characters are not printed \u2014 there is no reliable source for them, and one wrong character is costly.`,
 
     "todo.1": `\u2460 <b>Which layout</b> (combinations work too: \u201cA\u2019s base with B\u2019s sunken logos\u201d, \u201cE\u2019s band with A\u2019s footer\u201d).`,
     "todo.2": `\u2461 <b>Role colour or not</b>: if yes, first decide who counts as Organizer / Speaker \u2014 the talk list exists (42 entries / 37 people); Organizer is a handful of people from INFN Perugia.`,
-    "todo.3": `\u2462 <b>QR and numbering or not</b>: what should the QR point to (event homepage / personal registration page / nothing); the code follows from that.`,
-    "todo.4": `\u2463 <b>Single or double-sided</b>; and what goes on the back if double.`,
-
-    "secA.t": `Layout A \u00b7 Institutional band`,
-    "secA.s": `Three logos on top (22 mm band), name centred, pale blue footer with an INFN-blue rule`,
-    "secA.kv": `<b>Ink</b> low (footer band only)\uFF5C<b>Name</b> 32 pt\uFF5C<b>B&amp;W</b> legible\uFF5C<b>Feel</b> solid, the most conventional academic look`,
-
-    "secB.t": `Layout B \u00b7 Event title on top`,
-    "secB.s": `Event name and date set flush on a fine black rule, name left-aligned, three logos sunk to the bottom`,
-    "secB.kv": `<b>Ink</b> very low (no blocks)\uFF5C<b>Name</b> 30 pt\uFF5C<b>Feel</b> clean, event first\uFF5C<b>Trim</b> white on all four sides, the most forgiving`,
-
-    "secC.t": `Layout C \u00b7 Double-rule frame`,
-    "secC.s": `Inset double-rule frame, centred inside: logo row \u2192 name \u2192 affiliation \u2192 short rule + event name`,
-    "secC.kv": `<b>Ink</b> very low (hairlines only)\uFF5C<b>Name</b> 29 pt\uFF5C<b>Feel</b> formal, certificate-like\uFF5C<b>Trim</b> frame sits 4 mm inside, offsets invisible`,
-
-    "secD.t": `Layout D \u00b7 Minimal, large type`,
-    "secD.s": `No rules or blocks \u2014 only the logo row, name, affiliation and one line of event text, grouped by white space alone`,
-    "secD.kv": `<b>Ink</b> lowest\uFF5C<b>Name</b> 36 pt (32 pt for long names)\uFF5C<b>Feel</b> cleanest at a distance\uFF5C<b>Cost</b> least information`,
-
-    "secE.t": `Layout E \u00b7 Satellite band (trial)`,
-    "secE.s": `DAMPE in-orbit image across the top half, fading to white where the name begins; three logos at the bottom`,
-    "secE.kv": `<b>Ink</b> medium (half-page photo)\uFF5C<b>Name</b> 31 pt\uFF5C<b>Feel</b> on-theme without losing legibility\uFF5C<b>Requires</b> a print-quality original`,
-
-    "secF.t": `Layout F \u00b7 Full-bleed starfield (trial)`,
-    "secF.s": `Dark ground with white type, spacecraft above the name, logos and event name on a white plate at the bottom`,
-    "secF.kv": `<b>Ink</b> high (large dark area)\uFF5C<b>Name</b> 30 pt white\uFF5C<b>Feel</b> the most striking\uFF5C<b>Cost</b> ink-heavy, office printers band`
+    "todo.3": `\u2462 <b>Single or double-sided</b>; and what goes on the back if double.`,
   };
 
   var ZH_TITLE = document.title;
