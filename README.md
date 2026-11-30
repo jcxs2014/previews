@@ -2,7 +2,8 @@
 
 临时预览的集中托管仓库。每份预览一个目录，入口统一为 `<slug>/index.html`，根目录 `index.html` 是索引页。
 
-推送到 `main` 即发布（Cloudflare Workers + Static Assets，无构建步骤）。
+站点是 Cloudflare Worker + Static Assets，无构建步骤。**当前没有接 Git 集成**：`git push` 不会触发发布，
+发布要么在面板手动 Retry，要么本地 `npx wrangler deploy`，见「部署」一节。
 
 ```
 previews/
@@ -35,6 +36,7 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 
 ## 约定
 
+- **只放「已经决定要发出去看」的预览**。邀请函、内部数据核对表这类材料不进本仓，也不在这里留副本——本站是公开可访问的（只是加了 `noindex`，不等于有访问控制）。
 - **目录名用英文短 slug**（`badges`、`poster`、`timetable`），中文名放在标题里。链接里出现中文会被百分号编码，发给别人容易断。
 - **入口一律 `index.html`**，这样 URL 是 `<域名>/<slug>/`，不用记文件名。
 - **素材只放页面真正引用的**。工作副本（psd、未用到的备选图、原始大图）留在源项目里，不进本仓库。
@@ -42,13 +44,14 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 - 单文件不要超过 25 MB（Cloudflare 限制）。
 - **页面自带中英切换**：右上角按钮，链接加 `?lang=en` 直接进英文；选择存在 `localStorage`，同站各页共用。名牌页这类要发给外方看的，直接发带参数的链接。
 
-## 部署（Cloudflare Workers + Static Assets，Git 集成）
+## 部署（Cloudflare Workers + Static Assets）
 
 线上是 **Worker**（`previews.jcxs2014.workers.dev`，自定义域 `previews.natoms.dpdns.org`），不是 Pages。
 判据：Pages 会给响应加 `x-server: Cloudflare Pages`，本站在线响应里没有这个头；且 `previews.pages.dev`
 已被他人占用（指向 `mahdi.pages.dev`）。
 
-一次性接好后，`git push` 到 `main` 即自动构建发布。
+**现状（2026-11-30）：Worker 是直传部署出来的，没有连 Git。** 线上内容与本地 `HEAD` 一致，但那是手动发上去的，
+之后任何 `git push` 都不会自动发布——改了却忘了发，线上就会静默地停在旧版本。
 
 ### 仓库侧必须有的三样（已在库）
 
@@ -58,24 +61,34 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 | `.assetsignore` | 屏蔽 `.git`、`README.md`、`wrangler.jsonc` 等 | 整棵仓库树都会被当静态资源公开，`.git/index`、`.git/config` 都能被下载 |
 | `_headers` / `robots.txt` | 不索引、HTML 不缓存 | 必须在 `assets.directory` 内（即仓库根）才生效 |
 
-### 1. 连 Git（这步不在仓库里，只能在面板做）
+### 怎么连 Git（面板操作，只能人工点）
 
-仓库上现在**没有任何 webhook**，所以推送不会触发构建。检查命令：
+1. dash.cloudflare.com → **Workers & Pages** → 点 Worker `previews`
+2. **Settings** → **Build**（旧界面叫 **Builds**）→ **Connect** / **Connect a repository**
+3. 选 **GitHub**；授权页勾 **Only select repositories**，只选 `jcxs2014/previews`
+4. 分支 `main`，**Build command 留空**（无构建步骤），**Deploy command** 用默认 `npx wrangler deploy`
+5. 保存；若出现 **Retry deployment / Start build**，点一次立刻验证
+
+坑：Worker 若是「直传」创建的，部分账号的 Build 页**没有 Connect 按钮**。这时不要新建同名 Worker（会抢不到子域名），
+改走下面第二条路（Actions 里跑 `wrangler deploy`，对象还是同一个 Worker）。
+
+查是否连上：GitHub App 的安装**不会**出现在 `/hooks` 里，所以下面这条命令返回空**不能**证明没连：
 
 ```
 gh api repos/jcxs2014/previews/hooks --jq '.[].config.url'
 ```
 
-空输出 = 没连上。连法：
+可靠判据是推一个只改注释的 commit，然后在面板 **Deployments** 里看有没有新的构建记录。
 
-1. dash.cloudflare.com → **Workers & Pages** → 点 Worker `previews`
-2. **Settings** → **Build**（旧界面叫 **Builds**）
-3. 点 **Connect** / **Connect a repository** → 选 **GitHub** → 授权页勾
-   **Only select repositories**，只选 `jcxs2014/previews`
-4. 分支填 `main`，**Build command 留空**，**Deploy command** 用默认 `npx wrangler deploy`
-5. 保存。若界面上有 **Retry deployment / Start build**，点一次立刻验证
+### 没连 Git 期间怎么发（备用，随时可用）
 
-连好后再跑一次上面那条命令，应输出 Cloudflare 的 webhook 地址。
+本地装一次 wrangler 并登录，之后每次改完：
+
+```
+npx wrangler@latest deploy      # 在仓库根执行，读 wrangler.jsonc
+```
+
+部署日志里 `Uploaded N files` 应为个位数，且不含 `.git`。这条命令与面板构建打的是同一个 Worker、同一个自定义域。
 
 ### 2. 首次构建核对
 
@@ -90,9 +103,11 @@ gh api repos/jcxs2014/previews/hooks --jq '.[].config.url'
 cp -R <源目录>/<预览>/* <slug>/
 # 改根 index.html 的卡片，然后
 git add -A && git commit -m "preview(<slug>): 说明" && git push
+npx wrangler@latest deploy      # 未连 Git 期间必须补这一步
 ```
 
-约 1 分钟自动发布，刷新 `<域名>/<slug>/` 即可（HTML 是 `max-age=0, must-revalidate`，不会被 CDN 挡住）。
+连上 Git 时约 1 分钟自动发布；没连时以 `wrangler deploy` 的输出为准。刷新 `<域名>/<slug>/` 即可
+（HTML 是 `max-age=0, must-revalidate`，不会被 CDN 挡住）。
 
 ### 4. 已知的坑
 
