@@ -5,6 +5,6 @@
 /*.html
   Cache-Control: no-cache
 
-# 素材在各自的 <slug>/assets/ 下，规则按站点根写；换图请换文件名，否则会被缓存 7 天
-/*/assets/*
+# 素材按站点根写具体路径（中间通配易被当成非法规则）；新增预览时在这里加一行
+/badges/assets/*
   Cache-Control: public, max-age=604800
