@@ -1,0 +1,9 @@
+# 预览站：不索引、HTML 不缓存（改完刷新就能看到）
+/*
+  X-Robots-Tag: noindex, nofollow
+
+/*.html
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=86400
