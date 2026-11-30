@@ -866,16 +866,24 @@
     buttons.forEach(function (b) {
       b.classList.toggle("on", b.getAttribute("data-lang") === lang);
     });
-    try { localStorage.setItem("preview-lang", lang); } catch (e) {}
   }
 
-  // 默认英文：只有 ?lang=zh 或在本站手动点过「中文」才显示中文
+  // 默认英文：只有 URL 带 ?lang=zh 才是中文。不读 localStorage——那是本机记忆，
+  // 会让"明明改好了"的页面在自己浏览器里仍显示中文，且分享时状态不可见。
+  try { localStorage.removeItem("preview-lang"); } catch (e) {}
   var want = new URLSearchParams(location.search).get("lang");
-  if (!want) { try { want = localStorage.getItem("preview-lang"); } catch (e) {} }
   apply(want === "zh" ? "zh" : "en");
 
   buttons.forEach(function (b) {
-    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      apply(lang);
+      try {
+        var u = new URL(location.href);
+        if (lang === "zh") { u.searchParams.set("lang", "zh"); } else { u.searchParams.delete("lang"); }
+        history.replaceState(null, "", u);
+      } catch (e) {}
+    });
   });
 })();
 </script>
