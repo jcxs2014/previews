@@ -2,8 +2,8 @@
 
 临时预览的集中托管仓库。每份预览一个目录，入口统一为 `<slug>/index.html`，根目录 `index.html` 是索引页。
 
-站点是 Cloudflare Worker + Static Assets，无构建步骤。**当前没有接 Git 集成**：`git push` 不会触发发布，
-发布要么在面板手动 Retry，要么本地 `npx wrangler deploy`，见「部署」一节。
+站点是 Cloudflare Worker + Static Assets，无构建步骤。**已接 Cloudflare Git 集成**（2026-11-30）：
+`git push` 到 `main` 自动构建发布，实测约 70–80 秒上线。手动 `npx wrangler deploy` 留作兜底。
 
 ```
 previews/
@@ -50,8 +50,8 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 判据：Pages 会给响应加 `x-server: Cloudflare Pages`，本站在线响应里没有这个头；且 `previews.pages.dev`
 已被他人占用（指向 `mahdi.pages.dev`）。
 
-**现状（2026-11-30）：Worker 是直传部署出来的，没有连 Git。** 线上内容与本地 `HEAD` 一致，但那是手动发上去的，
-之后任何 `git push` 都不会自动发布——改了却忘了发，线上就会静默地停在旧版本。
+**现状（2026-11-30 14:40 接通）：已接 Git 集成。** `git push` 到 `main` 会触发 `Workers Builds: previews`，
+推完约 70–80 秒线上就能看到新内容。首次验证用的是「空提交 + 一行 HTML 注释探针」，探针出现在首页即判定成功。
 
 ### 仓库侧必须有的三样（已在库）
 
@@ -61,7 +61,7 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 | `.assetsignore` | 屏蔽 `.git`、`README.md`、`wrangler.jsonc` 等 | 整棵仓库树都会被当静态资源公开，`.git/index`、`.git/config` 都能被下载 |
 | `_headers` / `robots.txt` | 不索引、HTML 不缓存 | 必须在 `assets.directory` 内（即仓库根）才生效 |
 
-### 怎么连 Git（面板操作，只能人工点）
+### Git 集成怎么接（已接好，留档）
 
 1. dash.cloudflare.com → **Workers & Pages** → 点 Worker `previews`
 2. **Settings** → **Build**（旧界面叫 **Builds**）→ **Connect** / **Connect a repository**
@@ -69,47 +69,45 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 4. 分支 `main`，**Build command 留空**（无构建步骤），**Deploy command** 用默认 `npx wrangler deploy`
 5. 保存；若出现 **Retry deployment / Start build**，点一次立刻验证
 
-坑：Worker 若是「直传」创建的，部分账号的 Build 页**没有 Connect 按钮**。这时不要新建同名 Worker（会抢不到子域名），
-改走下面第二条路（Actions 里跑 `wrangler deploy`，对象还是同一个 Worker）。
-
-查是否连上：GitHub App 的安装**不会**出现在 `/hooks` 里，所以下面这条命令返回空**不能**证明没连：
+**别用 `/hooks` 判断连没连**：Workers Builds 走 GitHub App，App 的安装不写进仓库 webhook，
+`gh api repos/jcxs2014/previews/hooks` 永远是空的。可靠判据是 check-run：
 
 ```
-gh api repos/jcxs2014/previews/hooks --jq '.[].config.url'
+gh api repos/jcxs2014/previews/commits/$(git rev-parse HEAD)/check-runs \
+  --jq '.check_runs[] | "\(.name) \(.status) \(.conclusion)"'
 ```
 
-可靠判据是推一个只改注释的 commit，然后在面板 **Deployments** 里看有没有新的构建记录。
+应出现 `Workers Builds: previews completed success`，`details_url` 直接指向该次构建日志。
 
-### 没连 Git 期间怎么发（备用，随时可用）
+### 手动发布（兜底）
 
-本地装一次 wrangler 并登录，之后每次改完：
+面板构建挂了、或要发一个没进 git 的版本时：
 
 ```
 npx wrangler@latest deploy      # 在仓库根执行，读 wrangler.jsonc
 ```
 
-部署日志里 `Uploaded N files` 应为个位数，且不含 `.git`。这条命令与面板构建打的是同一个 Worker、同一个自定义域。
+打的是同一个 Worker、同一个自定义域。日志里 `Uploaded N files` 应为个位数，且不含 `.git`。
 
-### 2. 首次构建核对
+### 每次推送后核对
 
-- 构建日志里能看到 `Uploaded N files`，且 **N 里不含 `.git`**（含了说明 `.assetsignore` 没生效）
+- check-run 是 `Workers Builds: previews completed success`（见上）
+- 构建日志里 `Uploaded N files` 是个位数，且**不含 `.git`**（含了说明 `.assetsignore` 没生效）
 - `curl -s https://previews.natoms.dpdns.org/badges/ | grep -c data-i18n` → 应大于 50
 - `curl -sI https://previews.natoms.dpdns.org/badges/ | grep -i x-robots-tag` → 应有 `noindex`
 - `curl -s -o /dev/null -w '%{http_code}' https://previews.natoms.dpdns.org/.git/config` → 必须是 **404**
 
-### 3. 发一份新预览
+### 发一份新预览
 
 ```
 cp -R <源目录>/<预览>/* <slug>/
 # 改根 index.html 的卡片，然后
 git add -A && git commit -m "preview(<slug>): 说明" && git push
-npx wrangler@latest deploy      # 未连 Git 期间必须补这一步
 ```
 
-连上 Git 时约 1 分钟自动发布；没连时以 `wrangler deploy` 的输出为准。刷新 `<域名>/<slug>/` 即可
-（HTML 是 `max-age=0, must-revalidate`，不会被 CDN 挡住）。
+约 1 分钟自动发布，刷新 `<域名>/<slug>/` 即可（HTML 是 `max-age=0, must-revalidate`，不会被 CDN 挡住）。
 
-### 4. 已知的坑
+### 已知的坑
 
 - **`assets.directory` 是仓库根，wrangler 不自动排除 `.git`。** 这不是理论风险：同配置的 auto-web
   （`auto-web.jcxs2014.workers.dev`）实测 `.git/index`（67 KB）、`.git/config`、`.git/logs/HEAD`
