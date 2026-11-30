@@ -224,7 +224,13 @@
     .doc,.sechead,.noprint{display:none !important;}
     .sheet{margin:0;box-shadow:none;page-break-after:always;break-after:page;}
     .sheet:last-child{page-break-after:auto;break-after:auto;}
-    .badge{border-color:#dadde2;}
+    /* 办公激光就绪：正文改纯 K 黑（#1a1a1a 要四色叠印，套准偏一点就有彩边）、
+       灰阶改中性灰（原来的 #5b6472 偏蓝）、0.12 mm 细线在 600 dpi 激光上容易断，
+       加到 0.18 mm；卡边的裁切参考线加深一档，浅灰细线会被漏印。只改打印，屏幕不变。 */
+    :root{--ink:#000;--ink2:#3f3f3f;}
+    .badge{border-color:#c3c8cf;}
+    .b-c .frame::after{border-width:.18mm;border-color:#4a4a4a;}
+    .b-c .dt{color:#4a4a4a;}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
 </style>
