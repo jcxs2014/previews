@@ -10,7 +10,7 @@ previews/
 ├── index.html          ← 索引页：所有预览的卡片列表
 ├── badges/             ← DAMPE Workshop 2026 会议名牌
 │   ├── index.html      ← 六套版式样张（每套 4 人）+ 全量成品下载区
-│   ├── badge-set-a.html / badge-set-a.pdf   ← 全量 52 人 · 方案 A（网页 + 送印 PDF）
+│   ├── badge-set-a.html / badge-set-a.pdf   ← 全量 54 人 · 方案 A（网页 + 送印 PDF）
 │   ├── …               ← 同构 6 组：a / b / c / d / e / f
 │   └── assets/         ← 三枚机构 logo + DAMPE 卫星图
 ├── wrangler.jsonc      ← Worker 名与静态资源目录（Git 构建要用）
@@ -24,9 +24,9 @@ previews/
 
 | 目录 | 内容 | 来源 | 日期 |
 |---|---|---|---|
-| `badges/` | DAMPE Workshop 2026 会议名牌：六套版式样张（每套 4 人，实尺 95×138 mm / A4 四张一页）＋**全量成品 52 人 × 六套**，每套一份网页预览与一份 14 页 PDF（13 页正文 + 末页 4 张空白卡，只印 logo / 会名 / 日期，留两条手写线给临时到场的人现场补名） | `Sites/Workbuddy-Local/Indico2026/badges/`（`名牌方案-预览.html`、`badge-set-*.html/.pdf`） | 2026-11-30 |
+| `badges/` | DAMPE Workshop 2026 会议名牌：六套版式样张（每套 4 人，实尺 95×138 mm / A4 四张一页）＋**全量成品 54 人 × 六套**，每套一份网页预览与一份 15 页 PDF（14 页正文 + 末页 4 张空白卡，只印 logo / 会名 / 日期，留两条手写线给临时到场的人现场补名） | `Sites/Workbuddy-Local/Indico2026/badges/`（`名牌方案-预览.html`、`badge-set-*.html/.pdf`） | 2026-12-01 |
 
-全量成品由 `Indico2026/badges/gen_badge_sets.py` 生成：读 `accommodation/data/registrations261118.csv`（剔除已取消的 #25），
+全量成品由 `Indico2026/badges/gen_badge_sets.py` 生成：读 `accommodation/data/registrations261201.csv`（55 行，剔除已取消的 #25），
 按单位分组排序，逐张按 content 宽度自适应字号，再用 headless Chrome 打印成 A4 PDF。
 **源项目里的文件名与这里一致**（`badge-set-<a…f>.html/.pdf`），所以 `cp` 过来即可，不需要改名。
 
@@ -43,7 +43,7 @@ git add -A && git commit -m "preview(<slug>): 说明" && git push
 ## 约定
 
 - **只放「已经决定要发出去看」的预览**。邀请函、内部数据核对表这类材料不进本仓，也不在这里留副本——本站是公开可访问的（只是加了 `noindex`，不等于有访问控制）。
-- **含真实姓名的页要知道这是个缺口**：`badges/badge-set-*.html/.pdf` 里是 52 位参会者的真名与单位，由`noindex` + 不可猜的域名遮着，**只当组内流转用，不要贴进公开群或写进公开文档**。真要对外发，先只发 PDF，或把姓名换成占位符再发。
+- **含真实姓名的页要知道这是个缺口**：`badges/badge-set-*.html/.pdf` 里是 54 位参会者的真名与单位，由`noindex` + 不可猜的域名遮着，**只当组内流转用，不要贴进公开群或写进公开文档**。真要对外发，先只发 PDF，或把姓名换成占位符再发。
 - **目录名用英文短 slug**（`badges`、`poster`、`timetable`），中文名放在标题里。链接里出现中文会被百分号编码，发给别人容易断。
 - **入口一律 `index.html`**，这样 URL 是 `<域名>/<slug>/`，不用记文件名。
 - **素材只放页面真正引用的**。工作副本（psd、未用到的备选图、原始大图）留在源项目里，不进本仓库。
@@ -106,7 +106,7 @@ npx wrangler@latest deploy      # 在仓库根执行，读 wrangler.jsonc
 - `curl -sI https://previews.natoms.dpdns.org/badges/ | grep -i x-robots-tag` → 应有 `noindex`
 - `curl -s -o /dev/null -w '%{http_code}' https://previews.natoms.dpdns.org/.git/config` → 必须是 **404**
 - 全量成品：`curl -sI https://previews.natoms.dpdns.org/badges/badge-set-f.pdf` → **200**、`content-type: application/pdf`、`content-length` ≈ 2.0 MB
-- 网页版张数：`curl -s https://previews.natoms.dpdns.org/badges/badge-set-a.html | grep -c 'class="badge b-a"'` → **52**
+- 网页版张数：`curl -s https://previews.natoms.dpdns.org/badges/badge-set-a.html | grep -c 'class="badge b-a"'` → **54**
 
 ### 发一份新预览
 
