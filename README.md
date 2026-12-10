@@ -10,9 +10,7 @@ previews/
 ├── index.html          ← 索引页：所有预览的卡片列表
 ├── badges/             ← DAMPE Workshop 2026 会议名牌
 │   ├── index.html      ← 六套版式样张（每套 4 人）+ 全量成品下载区
-│   ├── badge-set-a.html / badge-set-a.pdf   ← 全量 53 人 · 方案 A（网页 + 送印 PDF）
-│   ├── …               ← 同构 6 组：a / b / c / d / e / f
-│   ├── badge-writein-a.html / .pdf          ← 单独一页手写版 · 方案 A（4 张空白卡）
+│   ├── badge-set-a.html / badge-set-a.pdf   ← 全量 54 人 · 方案 A（网页 + 送印 PDF，15 页）
 │   ├── …               ← 同构 6 组：a / b / c / d / e / f
 │   └── assets/         ← 三枚机构 logo + DAMPE 卫星图
 ├── wrangler.jsonc      ← Worker 名与静态资源目录（Git 构建要用）
@@ -26,9 +24,9 @@ previews/
 
 | 目录 | 内容 | 来源 | 日期 |
 |---|---|---|---|
-| `badges/` | DAMPE Workshop 2026 会议名牌：六套版式样张（每套 4 人，实尺 95×138 mm / A4 四张一页）＋**全量成品 53 人 × 六套**，每套一份网页预览与一份 14 页 PDF（53 = 13 × 4 + 1，末页 1 张真人 + 3 张空白卡；现场补名改用每套另出的单独一页手写版）；另每套一份**单独一页手写版** `badge-writein-<a…f>.html/.pdf`（1 页 4 张空白卡，现场人多时加印这一页即可） | `Sites/Workbuddy-Local/Indico2026/badges/`（`名牌方案-预览.html`、`badge-set-*.html/.pdf`） | 2026-12-01 |
+| `badges/` | DAMPE Workshop 2026 会议名牌：六套版式样张（每套 4 人，实尺 95×138 mm / A4 四张一页）＋**全量成品 54 人 × 六套**，每套**只发一个文件**：一份网页预览 + 一份 15 页 PDF（54 = 13 × 4 + 2 → 第 14 页 2 真人 + 2 张空白卡，**第 15 页整页 4 张空白手写卡**；现场补名按页范围只打第 15 页）。原先分开的 `badge-writein-*` 单独一页版已于 2026-12-10 并入主 PDF 并从本站移除 | `Sites/Workbuddy-Local/Indico2026/badges/`（`名牌方案-预览.html`、`badge-set-*.html/.pdf`） | 2026-12-10 |
 
-全量成品与手写版都由 `Indico2026/tools/gen_badge_sets.py` 生成：读 `accommodation/data/registrations261201.csv`（55 行，剔除已取消的 #25），
+全量成品由 `Indico2026/tools/gen_badge_sets.py` 生成：读 `accommodation/data/registrations261209.csv`（60 行；剔除已取消的 #25，以及 #56/#57/#59/#60/#61 五位只出资或不出卡的 INFN-PG 同事，#58 按需保留），
 按单位分组排序，逐张按 content 宽度自适应字号，再用 headless Chrome 打印成 A4 PDF。
 **源项目里的文件名与这里一致**（`badge-set-<a…f>.html/.pdf`），所以 `cp` 过来即可，不需要改名。
 
