@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>DAMPE Workshop 2026 · Badge Layouts (six options · four per A4)</title>
-<meta name="description" content="Six badge layouts for DAMPE Workshop 2026 at INFN Perugia and the University of Perugia: 95 × 138 mm cards, four per A4, actual size and ready to print and trim.">
+<meta name="description" content="Six badge layouts for DAMPE Workshop 2026 at INFN Perugia and the University of Perugia. Layout E is 70 × 105 mm to fit a Deli 5757 badge holder; the other five remain 95 × 138 mm samples. Both: four per A4, actual size, ready to print and trim.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DAMPE Workshop 2026 · Badge Layouts">
-<meta property="og:description" content="Six badge layouts, 95 × 138 mm, four per A4, actual size and ready to print.">
+<meta property="og:description" content="Six badge layouts: E at 70 × 105 mm for A7 badge holders, A–D / F at 95 × 138 mm. Four per A4, actual size.">
 <meta property="og:url" content="https://previews.natoms.dpdns.org/badges/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -150,6 +150,29 @@
   .b-e .logos img.infn{height:13mm;}
   .b-e .logos img.dampe{height:10.5mm;}
 
+  /* ═══ 方案 E · A7 实物尺寸（卡套内页 70×105，2026-12-10 定版） ═══
+     卡套 Deli 5757：Card size 70×105 / Product size 80×128，卡片按内页满幅做。
+     A4 210×297 上 2×2 排 4 张：横向 33 + 70 + 4 + 70 + 33，纵向 41.5 + 105 + 4 + 105 + 41.5。
+     只有 E 带 .a7 类，其余五套仍是 95×138，概览页对比时注意尺寸不同。 */
+  .sheet.a7{width:210mm;height:297mm;padding:41.5mm 33mm;
+    grid-template-columns:70mm 70mm;grid-template-rows:105mm 105mm;gap:4mm;}
+  .badge.a7{width:70mm;height:105mm;}
+  .b-e.a7 .photo{height:34mm;}
+  .b-e.a7 .photo::after{height:7mm;}
+  .b-e.a7 .main{padding:0 5mm;}
+  .b-e.a7 .name{font-size:30pt;width:60mm;max-width:60mm;}
+  .b-e.a7 .affil{font-size:8.6pt;margin-top:2.8mm;max-width:60mm;width:60mm;}
+  .b-e.a7 .foot{padding:0 4mm 5mm;}
+  .b-e.a7 .ev{font-size:7.4pt;}
+  .b-e.a7 .dt{font-size:6.6pt;margin-top:.8mm;}
+  .b-e.a7 .logos{gap:4mm;margin-top:3mm;}
+  .b-e.a7 .logos img{height:7.6mm;}
+  .b-e.a7 .logos img.infn{height:8.8mm;}
+  .b-e.a7 .logos img.dampe{height:7.2mm;}
+  .b-e.a7 .fillin{padding:0 5mm;}
+  .b-e.a7 .fillin .wl.nm{height:13mm;}
+  .b-e.a7 .fillin .wl.af{height:9mm;}
+
   /* ═══ 方案 F：星空满版（深底白字 + 白底信息板） ═══ */
   /* 照片带与两段压暗全部画在卡片自身的背景上（一条 background 三层）。
      不要把照片放进独立的 <div>：那样 62 mm 处会有一个元素边界，屏幕缩放
@@ -249,7 +272,7 @@
 <div class="doc">
   <h1 data-i18n="doc.h1">DAMPE Workshop 2026 · 会议名牌方案</h1>
   <div class="meta" data-i18n="doc.meta">
-    <b>六套</b>：A–D 为基础版式，E / F 为卫星图试排｜规格：<b>95 × 138 mm</b>，A4 一页 <b>4 张</b>（2×2）｜页边距 左右 8 / 上下 8.5 mm，张间距 4 mm｜每张带浅灰裁切参考线<br>
+    <b>六套</b>：A–D 为基础版式，E / F 为卫星图试排｜<b>方案 E 已按实物卡套改为 70 × 105 mm</b>（Deli 5757 内页 70×105、外框 80×128），其余五套仍是 95 × 138 mm 样张｜两种尺寸都是 A4 一页 <b>4 张</b>（2×2），张间距 4 mm｜E 的页边距 左右 33 / 上下 41.5 mm，95×138 版为 左右 8 / 上下 8.5 mm｜每张带浅灰裁切参考线<br>
     机构标识：<b>INFN — Sezione di Perugia</b> 与 <b>Università degli Studi di Perugia</b> 校徽，均取自 <b>Indico 事件页材料包</b>（资源 <code>241809</code> / <code>241807</code>，透明 PNG，与首页那排 logo 同一份）；DAMPE 用合作组圆形标识（dampe.ustc.edu.cn，透明 PNG）。<b>顺序固定为从左到右 INFN → DAMPE → UNIPG</b><br>
     Logo 尺寸按各自视觉重量分配：INFN 带三行小字、按比例最吃亏，给最大高度；校徽是圆章、缩小仍可辨；DAMPE 深底白字、对比强，可取中间一档<br>
     卫星图（方案 E / F）：<b>eoPortal 的 DAMPE 条目 Figure 1</b>，图注原话 “Artist’s rendition of the DAMPE spacecraft in orbit (image credit: CAS)”，1747 × 1167 px / 334 KB，存 <code>badges/assets/dampe-satellite-cas.jpg</code>。95 mm 宽印满折合 <b>467 dpi</b>，够 300 dpi 印刷。原贴来的 1080 × 608 截图存为 <code>dampe-satellite-clip.jpg</code> 留作参照，不再用于版面<br>
@@ -259,7 +282,7 @@
   <div class="hint" data-i18n="doc.hint">
     <b>怎么打印</b>：Chrome → 打印 → 纸张 A4、缩放 <b>100%</b>（不要「适合页面」）、边距 <b>无</b>、勾「背景图形」。
     下方每套方案各占一页，打印时说明文字自动隐藏。<br>
-    <b>建议耗材</b>：200–250 g 白卡（或 160 g 铜版纸覆哑膜），配 100×140 mm 胸卡套 + 挂绳；沿浅灰线裁切，成品 95×138 mm 正好略小于套内尺寸、不会拱边。
+    <b>建议耗材</b>：方案 E 配 <b>70 × 105 mm 内页卡套</b>（Deli 5757 或同类 A7 竖式，外框 80×128）+ 挂绳，沿浅灰线裁切即得 70×105；其余五套按 100×140 卡套。纸张用 200–250 g 白卡（或 160 g 铜版纸覆哑膜），沿浅灰线裁切。
   </div>
 
   <div class="dlbar">
@@ -818,13 +841,13 @@
   var EN = {
     "doc.title": `DAMPE Workshop 2026 \u00b7 Badge Layouts (six options \u00b7 four per A4)`,
     "doc.h1": `DAMPE Workshop 2026 \u00b7 Conference Badges`,
-    "doc.meta": `<b>Six layouts</b>: A\u2013D are base designs, E / F are satellite-image trials\uFF5CSize <b>95 \u00d7 138 mm</b>, <b>4 per A4</b> (2\u00d72)\uFF5Cmargins 8 mm left/right, 8.5 mm top/bottom, 4 mm gutter\uFF5Ceach card carries a light grey trim guide<br>
+    "doc.meta": `<b>Six layouts</b>: A\u2013D are base designs, E / F are satellite-image trials\uFF5C<b>Layout E is 70 \u00d7 105 mm</b> (inner size of a Deli 5757 holder, outer 80\u00d7128); the other five stay at 95 \u00d7 138 mm\uFF5Cboth: <b>4 per A4</b> (2\u00d72), 4 mm gutter\uFF5CE margins 33 mm left/right, 41.5 mm top/bottom; 95\u00d7138 margins 8 / 8.5 mm\uFF5Ceach card carries a light grey trim guide<br>
       Institutional marks: <b>INFN \u2014 Sezione di Perugia</b> and the <b>Universit\u00e0 degli Studi di Perugia</b> crest, both from the <b>Indico event material package</b> (resources <code>241809</code> / <code>241807</code>, transparent PNG, the same files as the logo row on the homepage); <b>Order is fixed, left to right: INFN → DAMPE → UNIPG</b><br>
       Logo heights follow optical weight: the INFN lockup carries three lines of small type and goes illegible first, so it gets the most height; the crest is a round seal and survives shrinking; the DAMPE mark is white on dark with strong contrast, so it takes the middle step<br>
       Satellite image (E / F): <b>Figure 1 of the DAMPE entry on eoPortal</b>, captioned \u201cArtist\u2019s rendition of the DAMPE spacecraft in orbit (image credit: CAS)\u201d, 1747 \u00d7 1167 px / 334 KB, stored at <code>badges/assets/dampe-satellite-cas.jpg</code>. At 95 mm wide this works out to <b>467 dpi</b>, enough for 300 dpi print. The earlier 1080 \u00d7 608 screenshot is kept as <code>dampe-satellite-clip.jpg</code> for reference only and is no longer used<br>
       Sample names and affiliations are taken from the <b>real participant list</b> (first few entries) and exist only to test the layout; <b>do not print these six pages as the finished set</b> \u2014 each repeats the same four people. The finished 52-person versions are in the download block below`,
     "doc.hint": `<b>How to print</b>: Chrome \u2192 Print \u2192 paper A4, scale <b>100%</b> (not \u201cFit to page\u201d), margins <b>None</b>, tick \u201cBackground graphics\u201d. Each layout below occupies one page; the explanatory text hides itself when printing.<br>
-      <b>Stock</b>: 200\u2013250 gsm white card (or 160 gsm coated, matte laminated), with a 100\u00d7140 mm badge holder and lanyard; cut along the light grey lines \u2014 95 \u00d7 138 mm sits just inside the holder and will not buckle.`,
+      <b>Stock</b>: 200\u2013250 gsm white card (or 160 gsm coated, matte laminated). Layout E goes into a <b>70 \u00d7 105 mm badge holder</b> (Deli 5757 or a similar A7 vertical holder, outer 80\u00d7128) with lanyard; the other five assume a 100\u00d7140 mm holder. Cut along the light grey lines.`,
     "doc.h2a": `How to choose among the six`,
     "doc.h2b": `Cross-cutting options (can be added to any layout)`,
     "doc.h2c": `Three decisions I need from you`,

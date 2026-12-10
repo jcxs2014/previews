@@ -145,6 +145,29 @@
   .b-e .logos img.infn{height:13mm;}
   .b-e .logos img.dampe{height:10.5mm;}
 
+  /* ═══ 方案 E · A7 实物尺寸（卡套内页 70×105，2026-12-10 定版） ═══
+     卡套 Deli 5757：Card size 70×105 / Product size 80×128，卡片按内页满幅做。
+     A4 210×297 上 2×2 排 4 张：横向 33 + 70 + 4 + 70 + 33，纵向 41.5 + 105 + 4 + 105 + 41.5。
+     只有 E 带 .a7 类，其余五套仍是 95×138，概览页对比时注意尺寸不同。 */
+  .sheet.a7{width:210mm;height:297mm;padding:41.5mm 33mm;
+    grid-template-columns:70mm 70mm;grid-template-rows:105mm 105mm;gap:4mm;}
+  .badge.a7{width:70mm;height:105mm;}
+  .b-e.a7 .photo{height:34mm;}
+  .b-e.a7 .photo::after{height:7mm;}
+  .b-e.a7 .main{padding:0 5mm;}
+  .b-e.a7 .name{font-size:30pt;width:60mm;max-width:60mm;}
+  .b-e.a7 .affil{font-size:8.6pt;margin-top:2.8mm;max-width:60mm;width:60mm;}
+  .b-e.a7 .foot{padding:0 4mm 5mm;}
+  .b-e.a7 .ev{font-size:7.4pt;}
+  .b-e.a7 .dt{font-size:6.6pt;margin-top:.8mm;}
+  .b-e.a7 .logos{gap:4mm;margin-top:3mm;}
+  .b-e.a7 .logos img{height:7.6mm;}
+  .b-e.a7 .logos img.infn{height:8.8mm;}
+  .b-e.a7 .logos img.dampe{height:7.2mm;}
+  .b-e.a7 .fillin{padding:0 5mm;}
+  .b-e.a7 .fillin .wl.nm{height:13mm;}
+  .b-e.a7 .fillin .wl.af{height:9mm;}
+
   /* ═══ 方案 F：星空满版（深底白字 + 白底信息板） ═══ */
   /* 照片带与两段压暗全部画在卡片自身的背景上（一条 background 三层）。
      不要把照片放进独立的 <div>：那样 62 mm 处会有一个元素边界，屏幕缩放
@@ -274,16 +297,17 @@
     The back sheet is already column-mirrored for you: after a long-edge flip the left column of the paper shows the
     right column of the front page. Do not re-order or re-impose these pages by hand.<br>
     Registration: keep the cut border on both sides centred; 1–2 mm drift is invisible once trimmed. Trim on the same
-    cut lines for both sides — 95 × 138 mm, four per A4, 8 mm side margin / 8.5 mm top margin, 4 mm gutter.
+    cut lines for both sides — 70 × 105 mm, four per A4, 33 mm side margin / 41.5 mm top margin, 4 mm gutter.
+    Fits a 70 × 105 mm badge holder (Deli 5757 and similar A7 holders).
   </div>
 </div>
 
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Giovanni</span> <span class="fam">Ambrosi</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Giovanni</span> <span class="fam">Ambrosi</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -295,11 +319,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Bruna</span> <span class="fam">Bertucci</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Bruna</span> <span class="fam">Bertucci</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -311,11 +335,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Matteo</span> <span class="fam">Duranti</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Matteo</span> <span class="fam">Duranti</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -327,11 +351,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Maria</span> <span class="fam">Ionica</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Maria</span> <span class="fam">Ionica</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -344,12 +368,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Bruna</span> <span class="fam">Bertucci</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Bruna</span> <span class="fam">Bertucci</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -361,11 +385,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Giovanni</span> <span class="fam">Ambrosi</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Giovanni</span> <span class="fam">Ambrosi</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -377,11 +401,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Maria</span> <span class="fam">Ionica</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Maria</span> <span class="fam">Ionica</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -393,11 +417,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Matteo</span> <span class="fam">Duranti</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Matteo</span> <span class="fam">Duranti</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -410,12 +434,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Chengming</span> <span class="fam">Liu</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Chengming</span> <span class="fam">Liu</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -427,11 +451,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Miguel Reis</span> <span class="fam">Orcinha</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Miguel Reis</span> <span class="fam">Orcinha</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -443,11 +467,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Federica</span> <span class="fam">Cuna</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Bari</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Federica</span> <span class="fam">Cuna</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Bari</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -459,11 +483,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Fabio</span> <span class="fam">Gargano</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Bari</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Fabio</span> <span class="fam">Gargano</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Bari</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -476,12 +500,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Miguel Reis</span> <span class="fam">Orcinha</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Miguel Reis</span> <span class="fam">Orcinha</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -493,11 +517,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Chengming</span> <span class="fam">Liu</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Chengming</span> <span class="fam">Liu</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Perugia</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -509,11 +533,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Fabio</span> <span class="fam">Gargano</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Bari</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Fabio</span> <span class="fam">Gargano</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Bari</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -525,11 +549,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Federica</span> <span class="fam">Cuna</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Bari</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Federica</span> <span class="fam">Cuna</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Bari</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -542,12 +566,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Antonio</span> <span class="fam">Surdo</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Lecce</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Antonio</span> <span class="fam">Surdo</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Lecce</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -559,11 +583,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Alberto</span> <span class="fam">Oliva</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Bologna</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Alberto</span> <span class="fam">Oliva</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Bologna</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -575,11 +599,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Chiara</span> <span class="fam">Perrina</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Università degli Studi di Perugia,</span><span class="l">INFN / EPFL</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Chiara</span> <span class="fam">Perrina</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Università degli Studi di Perugia,</span><span class="l">INFN / EPFL</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -591,11 +615,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Irene</span> <span class="fam">Cagnoli</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Irene</span> <span class="fam">Cagnoli</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -608,12 +632,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Alberto</span> <span class="fam">Oliva</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Bologna</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Alberto</span> <span class="fam">Oliva</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Bologna</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -625,11 +649,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Antonio</span> <span class="fam">Surdo</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">INFN — Sezione di Lecce</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Antonio</span> <span class="fam">Surdo</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">INFN — Sezione di Lecce</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -641,11 +665,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Irene</span> <span class="fam">Cagnoli</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Irene</span> <span class="fam">Cagnoli</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -657,11 +681,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Chiara</span> <span class="fam">Perrina</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Università degli Studi di Perugia,</span><span class="l">INFN / EPFL</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Chiara</span> <span class="fam">Perrina</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Università degli Studi di Perugia,</span><span class="l">INFN / EPFL</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -674,12 +698,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Elisabetta</span> <span class="fam">Casilli</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Elisabetta</span> <span class="fam">Casilli</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -691,11 +715,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Ivan</span> <span class="fam">De Mitri</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Ivan</span> <span class="fam">De Mitri</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -707,11 +731,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Sara</span> <span class="fam">Fogliacco</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Sara</span> <span class="fam">Fogliacco</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -723,11 +747,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Dimitrios</span> <span class="fam">Kyratzis</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Dimitrios</span> <span class="fam">Kyratzis</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -740,12 +764,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Ivan</span> <span class="fam">De Mitri</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Ivan</span> <span class="fam">De Mitri</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -757,11 +781,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Elisabetta</span> <span class="fam">Casilli</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Elisabetta</span> <span class="fam">Casilli</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -773,11 +797,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Dimitrios</span> <span class="fam">Kyratzis</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Dimitrios</span> <span class="fam">Kyratzis</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -789,11 +813,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Sara</span> <span class="fam">Fogliacco</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Sara</span> <span class="fam">Fogliacco</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -806,12 +830,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Riccardo</span> <span class="fam">Nicolaidis</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Riccardo</span> <span class="fam">Nicolaidis</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -823,11 +847,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Ritabrata</span> <span class="fam">Sarkar</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Ritabrata</span> <span class="fam">Sarkar</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -839,11 +863,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Pierpaolo</span> <span class="fam">Savina</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Pierpaolo</span> <span class="fam">Savina</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -855,11 +879,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Lorenzo</span> <span class="fam">Unich</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Lorenzo</span> <span class="fam">Unich</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -872,12 +896,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Ritabrata</span> <span class="fam">Sarkar</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Ritabrata</span> <span class="fam">Sarkar</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -889,11 +913,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Riccardo</span> <span class="fam">Nicolaidis</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Riccardo</span> <span class="fam">Nicolaidis</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -905,11 +929,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Lorenzo</span> <span class="fam">Unich</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Lorenzo</span> <span class="fam">Unich</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -921,11 +945,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Pierpaolo</span> <span class="fam">Savina</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Pierpaolo</span> <span class="fam">Savina</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -938,12 +962,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Zheng</span> <span class="fam">Xiong</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Zheng</span> <span class="fam">Xiong</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -955,11 +979,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Hugo</span> <span class="fam">Boutin</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Hugo</span> <span class="fam">Boutin</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -971,11 +995,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Paul</span> <span class="fam">Coppin</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Paul</span> <span class="fam">Coppin</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -987,11 +1011,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Manbing</span> <span class="fam">Li</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Manbing</span> <span class="fam">Li</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1004,12 +1028,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Hugo</span> <span class="fam">Boutin</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Hugo</span> <span class="fam">Boutin</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1021,11 +1045,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Zheng</span> <span class="fam">Xiong</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Zheng</span> <span class="fam">Xiong</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Gran Sasso Science Institute,</span><span class="l">INFN-LNGS</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1037,11 +1061,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Manbing</span> <span class="fam">Li</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Manbing</span> <span class="fam">Li</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1053,11 +1077,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Paul</span> <span class="fam">Coppin</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Paul</span> <span class="fam">Coppin</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1070,12 +1094,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Ivan</span> <span class="fam">Semendyaev</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Ivan</span> <span class="fam">Semendyaev</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1087,11 +1111,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Andrea</span> <span class="fam">Serpolla</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Andrea</span> <span class="fam">Serpolla</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1103,11 +1127,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Andrii</span> <span class="fam">Tykhonov</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Andrii</span> <span class="fam">Tykhonov</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1119,11 +1143,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Claudio</span> <span class="fam">Brugnoni</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">EPFL</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Claudio</span> <span class="fam">Brugnoni</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">EPFL</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1136,12 +1160,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Andrea</span> <span class="fam">Serpolla</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Andrea</span> <span class="fam">Serpolla</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1153,11 +1177,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Ivan</span> <span class="fam">Semendyaev</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Ivan</span> <span class="fam">Semendyaev</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1169,11 +1193,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Claudio</span> <span class="fam">Brugnoni</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">EPFL</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Claudio</span> <span class="fam">Brugnoni</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">EPFL</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1185,11 +1209,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Andrii</span> <span class="fam">Tykhonov</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Geneva</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Andrii</span> <span class="fam">Tykhonov</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Geneva</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1202,12 +1226,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Kimberly Sarah</span> <span class="fam">Keyser</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">EPFL</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Kimberly Sarah</span> <span class="fam">Keyser</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">EPFL</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1219,11 +1243,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Irwin</span> <span class="fam">Khai Cheng Tay</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">EPFL</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Irwin</span> <span class="fam">Khai Cheng Tay</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">EPFL</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1235,11 +1259,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Francesco</span> <span class="fam">de Palma</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Università del Salento,</span><span class="l">INFN — Sezione di Lecce</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Francesco</span> <span class="fam">de Palma</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Università del Salento,</span><span class="l">INFN — Sezione di Lecce</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1251,11 +1275,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Haomin</span> <span class="fam">Hu</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Haomin</span> <span class="fam">Hu</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1268,12 +1292,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Irwin</span> <span class="fam">Khai Cheng Tay</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">EPFL</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Irwin</span> <span class="fam">Khai Cheng Tay</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">EPFL</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1285,11 +1309,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Kimberly Sarah</span> <span class="fam">Keyser</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">EPFL</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Kimberly Sarah</span> <span class="fam">Keyser</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">EPFL</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1301,11 +1325,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Haomin</span> <span class="fam">Hu</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Haomin</span> <span class="fam">Hu</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1317,11 +1341,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Francesco</span> <span class="fam">de Palma</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Università del Salento,</span><span class="l">INFN — Sezione di Lecce</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Francesco</span> <span class="fam">de Palma</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Università del Salento,</span><span class="l">INFN — Sezione di Lecce</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1334,12 +1358,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Guangshun</span> <span class="fam">Huang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Guangshun</span> <span class="fam">Huang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1351,11 +1375,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Yu</span> <span class="fam">Nie</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Yu</span> <span class="fam">Nie</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1367,11 +1391,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Haoran</span> <span class="fam">Sun</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Haoran</span> <span class="fam">Sun</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1383,11 +1407,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Fuyang</span> <span class="fam">Wang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Fuyang</span> <span class="fam">Wang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1400,12 +1424,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Yu</span> <span class="fam">Nie</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Yu</span> <span class="fam">Nie</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1417,11 +1441,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Guangshun</span> <span class="fam">Huang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Guangshun</span> <span class="fam">Huang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1433,11 +1457,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Fuyang</span> <span class="fam">Wang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Fuyang</span> <span class="fam">Wang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1449,11 +1473,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Haoran</span> <span class="fam">Sun</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Haoran</span> <span class="fam">Sun</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1466,12 +1490,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Guifu</span> <span class="fam">Wang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Guifu</span> <span class="fam">Wang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1483,11 +1507,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Renjun</span> <span class="fam">Wang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Renjun</span> <span class="fam">Wang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1499,11 +1523,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Yifeng</span> <span class="fam">Wei</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Yifeng</span> <span class="fam">Wei</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1515,11 +1539,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Mingyu</span> <span class="fam">Yan</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Mingyu</span> <span class="fam">Yan</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1532,12 +1556,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Renjun</span> <span class="fam">Wang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Renjun</span> <span class="fam">Wang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1549,11 +1573,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Guifu</span> <span class="fam">Wang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Guifu</span> <span class="fam">Wang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1565,11 +1589,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Mingyu</span> <span class="fam">Yan</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Mingyu</span> <span class="fam">Yan</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1581,11 +1605,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Yifeng</span> <span class="fam">Wei</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Yifeng</span> <span class="fam">Wei</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1598,12 +1622,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Yunlong</span> <span class="fam">Zhang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Yunlong</span> <span class="fam">Zhang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1615,11 +1639,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Cong</span> <span class="fam">Zhao</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Cong</span> <span class="fam">Zhao</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1631,11 +1655,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Lin</span> <span class="fam">Zhou</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Lin</span> <span class="fam">Zhou</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1647,11 +1671,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Tiekuang</span> <span class="fam">Dong</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Tiekuang</span> <span class="fam">Dong</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1664,12 +1688,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Cong</span> <span class="fam">Zhao</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Cong</span> <span class="fam">Zhao</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1681,11 +1705,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Yunlong</span> <span class="fam">Zhang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Yunlong</span> <span class="fam">Zhang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1697,11 +1721,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Tiekuang</span> <span class="fam">Dong</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Tiekuang</span> <span class="fam">Dong</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1713,11 +1737,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Lin</span> <span class="fam">Zhou</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Lin</span> <span class="fam">Zhou</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">University of Science and Technology of China</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1730,12 +1754,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Jianhua</span> <span class="fam">Guo</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Jianhua</span> <span class="fam">Guo</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1747,11 +1771,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Bo</span> <span class="fam">Li</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Bo</span> <span class="fam">Li</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1763,11 +1787,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">WenHao</span> <span class="fam">Li</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">WenHao</span> <span class="fam">Li</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1779,11 +1803,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Pengxiong</span> <span class="fam">Ma</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Pengxiong</span> <span class="fam">Ma</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1796,12 +1820,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Bo</span> <span class="fam">Li</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Bo</span> <span class="fam">Li</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1813,11 +1837,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Jianhua</span> <span class="fam">Guo</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Jianhua</span> <span class="fam">Guo</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1829,11 +1853,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Pengxiong</span> <span class="fam">Ma</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Pengxiong</span> <span class="fam">Ma</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1845,11 +1869,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">WenHao</span> <span class="fam">Li</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">WenHao</span> <span class="fam">Li</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1862,12 +1886,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Qiang</span> <span class="fam">Wan</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Qiang</span> <span class="fam">Wan</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1879,11 +1903,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Shengyu</span> <span class="fam">Yan</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Shengyu</span> <span class="fam">Yan</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1895,11 +1919,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Chuan</span> <span class="fam">Yue</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Chuan</span> <span class="fam">Yue</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1911,11 +1935,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Zhi-Hui</span> <span class="fam">Xu</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Zhi-Hui</span> <span class="fam">Xu</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1928,12 +1952,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Shengyu</span> <span class="fam">Yan</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Shengyu</span> <span class="fam">Yan</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1945,11 +1969,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Qiang</span> <span class="fam">Wan</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Qiang</span> <span class="fam">Wan</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1961,11 +1985,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Zhi-Hui</span> <span class="fam">Xu</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Zhi-Hui</span> <span class="fam">Xu</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1977,11 +2001,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Chuan</span> <span class="fam">Yue</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Chuan</span> <span class="fam">Yue</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Purple Mountain Observatory,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -1994,12 +2018,12 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e">
+<div class="sheet a7">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Rui</span> <span class="fam">Zhang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Rui</span> <span class="fam">Zhang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -2011,11 +2035,11 @@
     </div>
   </div>
 </div>
-<div class="badge b-e">
+<div class="badge b-e a7">
   <div class="photo"></div>
   <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Yongjie</span> <span class="fam">Zhang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Yongjie</span> <span class="fam">Zhang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
@@ -2027,7 +2051,7 @@
     </div>
   </div>
 </div>
-<div class="badge b-e blank">
+<div class="badge b-e blank a7">
   <div class="photo"></div>
   <div class="main">
     <div class="fillin">
@@ -2046,79 +2070,7 @@
     </div>
   </div>
 </div>
-<div class="badge b-e blank">
-  <div class="photo"></div>
-  <div class="main">
-    <div class="fillin">
-      <div class="wl nm"><span class="lb">Name</span></div>
-      <div class="wl af"><span class="lb">Institute</span></div>
-    </div>
-    
-  </div>
-  <div class="foot">
-    <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
-    <div class="logos">
-    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
-    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
-    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
-    </div>
-  </div>
-</div>
-</div>
-<div class="sheet">
-<div class="badge b-e">
-  <div class="photo"></div>
-  <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Yongjie</span> <span class="fam">Zhang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
-  </div>
-  <div class="foot">
-    <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
-    <div class="logos">
-    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
-    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
-    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
-    </div>
-  </div>
-</div>
-<div class="badge b-e">
-  <div class="photo"></div>
-  <div class="main">
-    <div class="name fit" data-w="81" data-min="17"><span class="giv">Rui</span> <span class="fam">Zhang</span></div>
-    <div class="affil fit" data-w="81" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
-  </div>
-  <div class="foot">
-    <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
-    <div class="logos">
-    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
-    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
-    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
-    </div>
-  </div>
-</div>
-<div class="badge b-e blank">
-  <div class="photo"></div>
-  <div class="main">
-    <div class="fillin">
-      <div class="wl nm"><span class="lb">Name</span></div>
-      <div class="wl af"><span class="lb">Institute</span></div>
-    </div>
-    
-  </div>
-  <div class="foot">
-    <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
-    <div class="logos">
-    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
-    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
-    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
-    </div>
-  </div>
-</div>
-<div class="badge b-e blank">
+<div class="badge b-e blank a7">
   <div class="photo"></div>
   <div class="main">
     <div class="fillin">
@@ -2138,8 +2090,40 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e blank">
+<div class="sheet a7">
+<div class="badge b-e a7">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Yongjie</span> <span class="fam">Zhang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+<div class="badge b-e a7">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="name fit" data-w="60" data-min="17"><span class="giv">Rui</span> <span class="fam">Zhang</span></div>
+    <div class="affil fit" data-w="60" data-min="7.6"><span class="l">Institute of Modern Physics,</span><span class="l">Chinese Academy of Sciences</span></div>
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+<div class="badge b-e blank a7">
   <div class="photo"></div>
   <div class="main">
     <div class="fillin">
@@ -2158,45 +2142,7 @@
     </div>
   </div>
 </div>
-<div class="badge b-e blank">
-  <div class="photo"></div>
-  <div class="main">
-    <div class="fillin">
-      <div class="wl nm"><span class="lb">Name</span></div>
-      <div class="wl af"><span class="lb">Institute</span></div>
-    </div>
-    
-  </div>
-  <div class="foot">
-    <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
-    <div class="logos">
-    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
-    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
-    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
-    </div>
-  </div>
-</div>
-<div class="badge b-e blank">
-  <div class="photo"></div>
-  <div class="main">
-    <div class="fillin">
-      <div class="wl nm"><span class="lb">Name</span></div>
-      <div class="wl af"><span class="lb">Institute</span></div>
-    </div>
-    
-  </div>
-  <div class="foot">
-    <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
-    <div class="logos">
-    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
-    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
-    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
-    </div>
-  </div>
-</div>
-<div class="badge b-e blank">
+<div class="badge b-e blank a7">
   <div class="photo"></div>
   <div class="main">
     <div class="fillin">
@@ -2216,8 +2162,8 @@
   </div>
 </div>
 </div>
-<div class="sheet">
-<div class="badge b-e blank">
+<div class="sheet a7">
+<div class="badge b-e blank a7">
   <div class="photo"></div>
   <div class="main">
     <div class="fillin">
@@ -2236,7 +2182,7 @@
     </div>
   </div>
 </div>
-<div class="badge b-e blank">
+<div class="badge b-e blank a7">
   <div class="photo"></div>
   <div class="main">
     <div class="fillin">
@@ -2255,7 +2201,7 @@
     </div>
   </div>
 </div>
-<div class="badge b-e blank">
+<div class="badge b-e blank a7">
   <div class="photo"></div>
   <div class="main">
     <div class="fillin">
@@ -2274,7 +2220,85 @@
     </div>
   </div>
 </div>
-<div class="badge b-e blank">
+<div class="badge b-e blank a7">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="fillin">
+      <div class="wl nm"><span class="lb">Name</span></div>
+      <div class="wl af"><span class="lb">Institute</span></div>
+    </div>
+    
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+</div>
+<div class="sheet a7">
+<div class="badge b-e blank a7">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="fillin">
+      <div class="wl nm"><span class="lb">Name</span></div>
+      <div class="wl af"><span class="lb">Institute</span></div>
+    </div>
+    
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+<div class="badge b-e blank a7">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="fillin">
+      <div class="wl nm"><span class="lb">Name</span></div>
+      <div class="wl af"><span class="lb">Institute</span></div>
+    </div>
+    
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+<div class="badge b-e blank a7">
+  <div class="photo"></div>
+  <div class="main">
+    <div class="fillin">
+      <div class="wl nm"><span class="lb">Name</span></div>
+      <div class="wl af"><span class="lb">Institute</span></div>
+    </div>
+    
+  </div>
+  <div class="foot">
+    <div class="ev">DAMPE Workshop 2026</div>
+    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="logos">
+    <img class="infn" src="assets/logo-infn-perugia.png" alt="INFN">
+    <img class="dampe" src="assets/logo-dampe.png" alt="DAMPE">
+    <img src="assets/logo-unipg-crest.png" alt="Università degli Studi di Perugia">
+    </div>
+  </div>
+</div>
+<div class="badge b-e blank a7">
   <div class="photo"></div>
   <div class="main">
     <div class="fillin">
