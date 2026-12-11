@@ -135,6 +135,12 @@
       rgba(255,255,255,.9) 65%,#fff 100%);}
   .b-e .main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
     align-items:center;text-align:center;padding:0 7mm;}
+  /* 照片带与文字区是两个元素，34 mm 处那条元素边界在栅格化时会漏出一行灰线
+     （实测 300 dpi 渲图该行 RGB≈#a9a9a9，整卡宽）。用一条白条盖住接缝：
+     上下各留 ~0.6 mm，两侧都落在渐变末端的纯白里，肉眼无差。 */
+  .b-e .main{position:relative;}
+  .b-e .main::before{content:"";position:absolute;left:0;right:0;top:-.6mm;height:1.4mm;
+    background:#fff;}
   .b-e .name{font-size:31pt;}
   .b-e .affil{font-size:11.2pt;margin-top:4.5mm;max-width:81mm;}
   .b-e .foot{flex:0 0 auto;text-align:center;padding:0 6mm 8mm;}
@@ -144,6 +150,29 @@
   .b-e .logos img{height:11mm;width:auto;object-fit:contain;}
   .b-e .logos img.infn{height:13mm;}
   .b-e .logos img.dampe{height:10.5mm;}
+
+  /* ═══ 方案 E · A7 实物尺寸（卡套内页 70×105，2026-12-10 定版） ═══
+     卡套 Deli 5757：Card size 70×105 / Product size 80×128，卡片按内页满幅做。
+     A4 210×297 上 2×2 排 4 张：横向 33 + 70 + 4 + 70 + 33，纵向 41.5 + 105 + 4 + 105 + 41.5。
+     只有 E 带 .a7 类，其余五套仍是 95×138，概览页对比时注意尺寸不同。 */
+  .sheet.a7{width:210mm;height:297mm;padding:41.5mm 33mm;
+    grid-template-columns:70mm 70mm;grid-template-rows:105mm 105mm;gap:4mm;}
+  .badge.a7{width:70mm;height:105mm;}
+  .b-e.a7 .photo{height:34mm;}
+  .b-e.a7 .photo::after{height:7mm;}
+  .b-e.a7 .main{padding:0 5mm;}
+  .b-e.a7 .name{font-size:30pt;width:60mm;max-width:60mm;}
+  .b-e.a7 .affil{font-size:8.6pt;margin-top:2.8mm;max-width:60mm;width:60mm;}
+  .b-e.a7 .foot{padding:0 4mm 5mm;}
+  .b-e.a7 .ev{font-size:7.4pt;}
+  .b-e.a7 .dt{font-size:6.6pt;margin-top:.8mm;}
+  .b-e.a7 .logos{gap:4mm;margin-top:3mm;}
+  .b-e.a7 .logos img{height:7.6mm;}
+  .b-e.a7 .logos img.infn{height:8.8mm;}
+  .b-e.a7 .logos img.dampe{height:7.2mm;}
+  .b-e.a7 .fillin{padding:0 5mm;}
+  .b-e.a7 .fillin .wl.nm{height:13mm;}
+  .b-e.a7 .fillin .wl.af{height:9mm;}
 
   /* ═══ 方案 F：星空满版（深底白字 + 白底信息板） ═══ */
   /* 照片带与两段压暗全部画在卡片自身的背景上（一条 background 三层）。
@@ -285,7 +314,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -300,7 +329,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -315,7 +344,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -330,7 +359,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -347,7 +376,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -362,7 +391,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -377,7 +406,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -392,7 +421,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -409,7 +438,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -424,7 +453,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -439,7 +468,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -454,7 +483,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -471,7 +500,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -486,7 +515,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -501,7 +530,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -516,7 +545,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -533,7 +562,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -548,7 +577,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -563,7 +592,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -578,7 +607,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -595,7 +624,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -610,7 +639,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -625,7 +654,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -640,7 +669,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -657,7 +686,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -672,7 +701,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -687,7 +716,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -702,7 +731,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -719,7 +748,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -734,7 +763,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -749,7 +778,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -764,7 +793,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -781,7 +810,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -796,7 +825,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -811,7 +840,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -826,7 +855,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -843,7 +872,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -858,7 +887,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -873,7 +902,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -888,7 +917,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -905,7 +934,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -920,7 +949,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -935,7 +964,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -950,7 +979,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -967,7 +996,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -982,7 +1011,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -997,7 +1026,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -1012,7 +1041,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -1029,7 +1058,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -1044,7 +1073,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -1059,7 +1088,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -1074,7 +1103,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -1091,7 +1120,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a">
@@ -1106,7 +1135,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a blank">
@@ -1124,7 +1153,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a blank">
@@ -1142,7 +1171,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
@@ -1162,7 +1191,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a blank">
@@ -1180,7 +1209,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a blank">
@@ -1198,7 +1227,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 <div class="badge b-a blank">
@@ -1216,7 +1245,7 @@
   </div>
   <div class="foot">
     <div class="ev">DAMPE Workshop 2026</div>
-    <div class="dt">15–18 December 2026 · Perugia, Italy</div>
+    <div class="dt">16–18 December 2026 · Perugia, Italy</div>
   </div>
 </div>
 </div>
